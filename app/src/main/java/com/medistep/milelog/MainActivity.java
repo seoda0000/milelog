@@ -20,9 +20,8 @@ import com.medistep.milelog.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final String PREFS_NAME = "MyPrefs";
-    private static final String DRIVER_KEY = "driver";
     private ActivityMainBinding binding;
+    Driver driver;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         View view = binding.getRoot();
         setContentView(view);
+        driver = Driver.getInstance(this);
         checkDriverPreference();
         initView();
     }
@@ -58,10 +58,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void checkDriverPreference() {
-        SharedPreferences sharedPreferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
-        String driver = sharedPreferences.getString(DRIVER_KEY, null);
-
-        if (driver == null) {
+        if (driver.getName() == null) {
             showAlert();
         }
     }
