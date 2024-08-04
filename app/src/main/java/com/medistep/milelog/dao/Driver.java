@@ -1,4 +1,4 @@
-package com.medistep.milelog;
+package com.medistep.milelog.dao;
 
 
 import android.content.Context;
