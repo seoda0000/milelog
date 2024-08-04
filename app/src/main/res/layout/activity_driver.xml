@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_margin="20dp"
+    android:padding="20dp"
     tools:context=".DriverActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -44,13 +44,13 @@
         app:layout_constraintTop_toBottomOf="@+id/title">
 
         <TextView
-            android:id="@+id/textView4"
+            android:id="@+id/helloText1"
             style="@style/H3"
             android:layout_marginTop="20dp"
             android:text="마일로그와의 첫만남" />
 
         <TextView
-            android:id="@+id/textView5"
+            android:id="@+id/helloText2"
             style="@style/H2"
             android:layout_marginBottom="20dp"
             android:text="함께 시작해볼까요? 🐾" />
@@ -136,10 +136,12 @@
     <Button
         android:id="@+id/button"
         style="@style/BasicButton"
-        android:text="저장하기"
+        android:text="정보를 입력해주세요"
+        android:backgroundTint="@color/grey"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        android:enabled="false"/>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

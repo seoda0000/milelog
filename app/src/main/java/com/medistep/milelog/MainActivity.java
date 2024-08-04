@@ -15,12 +15,11 @@ import com.medistep.milelog.databinding.ActivityMainBinding;
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
-    Driver driver;
+    private Driver driver;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         View view = binding.getRoot();
         setContentView(view);
@@ -57,7 +56,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void checkDriverPreference() {
-        if (driver.getName() == null) {
+        if (driver.getName() != null) {
             showAlert();
         }
     }
