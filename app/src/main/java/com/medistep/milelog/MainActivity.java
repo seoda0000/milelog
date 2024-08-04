@@ -57,7 +57,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void checkDriverPreference() {
         if (driver.getName() != null) {
-            showAlert();
+
         }
     }
 

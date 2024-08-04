@@ -16,6 +16,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.medistep.milelog.dao.Car;
 import com.medistep.milelog.dao.Driver;
 import com.medistep.milelog.databinding.ActivityDriverBinding;
 import com.medistep.milelog.databinding.ActivityMainBinding;
@@ -27,6 +28,7 @@ public class DriverActivity extends AppCompatActivity {
 
     private ActivityDriverBinding binding;
     private Driver driver;
+    private Car car;
 
     private EditText nameText;
     private EditText companyText;
@@ -41,6 +43,7 @@ public class DriverActivity extends AppCompatActivity {
         setContentView(view);
 
         driver = Driver.getInstance(this);
+        car = Car.getInstance(this);
         initView();
     }
 
@@ -77,10 +80,23 @@ public class DriverActivity extends AppCompatActivity {
             if (driver.getJoinDate() == null) {
                 driver.setJoinDate(LocalDate.now());
             }
+
+            if (car.getNumber() != null) {
+                // 모든 스택을 다 지우고 Main으로
+                Intent intent = new Intent(DriverActivity.this, MainActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+            } else {
+                // 현재 Activity만 지우고 다음 페이지로
+                Intent intent = new Intent(DriverActivity.this, CarActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+                finish(); // Finish DriverActivity to remove it from the stack
+            }
         });
 
         if (driver.getName() != null) { // 기존 사용자
-            long days = ChronoUnit.DAYS.between(driver.getJoinDate(), LocalDate.now());
+            long days = ChronoUnit.DAYS.between(driver.getJoinDate(), LocalDate.now())+1;
             binding.helloText1.setText("마일로그와 함께한 지 " + days + "일째");
             binding.helloText2.setText("오늘도 반가워요, " + driver.getName() + "님 ☺");
             nameText.setText(driver.getName());
@@ -88,6 +104,7 @@ public class DriverActivity extends AppCompatActivity {
             emailText.setText(driver.getEmail());
             button.setBackgroundColor(ContextCompat.getColor(this, R.color.deepgreen));
             button.setText("수정하기");
+            button.setEnabled(true);
             
         } else { // 신규 사용자
 
