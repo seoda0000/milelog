@@ -1,24 +1,156 @@
 package com.medistep.milelog;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.content.ContextCompat;
+
+import com.medistep.milelog.dao.Car;
+import com.medistep.milelog.dao.Driver;
+import com.medistep.milelog.databinding.ActivityCarBinding;
 
 public class CarActivity extends AppCompatActivity {
+
+    private ActivityCarBinding binding;
+    private Driver driver;
+    private Car car;
+
+    private EditText typeText;
+    private EditText numberText;
+    private EditText mileageText;
+    private String legalEntity;
+    private ConstraintLayout legalPersonalBtn;
+    private ConstraintLayout legalCorporateBtn;
+    private Button button;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_car);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        binding = ActivityCarBinding.inflate(getLayoutInflater());
+        View view = binding.getRoot();
+        setContentView(view);
+
+        driver = Driver.getInstance(this);
+        car = Car.getInstance(this);
+
+        initView();
+
     }
+
+    private void initView() {
+
+        typeText = binding.typeText;
+        numberText = binding.numberText;
+        mileageText = binding.mileageText;
+        button = binding.button;
+        legalPersonalBtn = binding.legalPersonalBtn;
+        legalCorporateBtn = binding.legalCorporateBtn;
+
+        TextWatcher textWatcher = new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                checkInputFields();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        };
+
+        typeText.addTextChangedListener(textWatcher);
+        numberText.addTextChangedListener(textWatcher);
+        mileageText.addTextChangedListener(textWatcher);
+
+        legalPersonalBtn.setOnClickListener(v-> {
+            legalPersonalBtn.setBackgroundColor(ContextCompat.getColor(this, R.color.deepgreen));
+            binding.personalText.setTextColor(ContextCompat.getColor(this, R.color.white));
+            legalCorporateBtn.setBackgroundColor(ContextCompat.getColor(this, R.color.backround));
+            binding.corporateText.setTextColor(ContextCompat.getColor(this, R.color.grey));
+            legalEntity="개인";
+        });
+        
+        legalCorporateBtn.setOnClickListener(v-> {
+            legalPersonalBtn.setBackgroundColor(ContextCompat.getColor(this, R.color.backround));
+            binding.personalText.setTextColor(ContextCompat.getColor(this, R.color.grey));
+            legalCorporateBtn.setBackgroundColor(ContextCompat.getColor(this, R.color.deepgreen));
+            binding.corporateText.setTextColor(ContextCompat.getColor(this, R.color.white));
+            legalEntity="법인";
+        });
+
+        button.setOnClickListener(v-> {
+            car.setType(typeText.getText().toString());
+            car.setNumber(numberText.getText().toString());
+            car.setLegalEntity(legalEntity);
+            car.setTotalMileage(Long.parseLong(mileageText.getText().toString()));
+
+
+            if (driver.getName() != null) {
+                // 모든 스택을 다 지우고 Main으로
+                Intent intent = new Intent(CarActivity.this, MainActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+            } else {
+                // 현재 Activity만 지우고 다음 페이지로
+                Intent intent = new Intent(CarActivity.this, DriverActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+                finish(); // Finish DriverActivity to remove it from the stack
+            }
+        });
+
+        if (car.getNumber() != null) { // 기존 사용자
+            binding.helloText1.setVisibility(View.GONE);
+            binding.helloText2.setVisibility(View.GONE);
+            typeText.setText(car.getType());
+            numberText.setText(car.getNumber());
+            mileageText.setText(String.valueOf(car.getTotalMileage()));
+
+            legalEntity = car.getLegalEntity();
+
+            if (legalEntity == "개인") {
+                legalPersonalBtn.setBackgroundColor(ContextCompat.getColor(this, R.color.deepgreen));
+                binding.personalText.setTextColor(ContextCompat.getColor(this, R.color.white));
+
+            } else {
+                legalCorporateBtn.setBackgroundColor(ContextCompat.getColor(this, R.color.deepgreen));
+                binding.corporateText.setTextColor(ContextCompat.getColor(this, R.color.white));
+            }
+
+            button.setBackgroundColor(ContextCompat.getColor(this, R.color.deepgreen));
+            button.setText("수정하기");
+            button.setEnabled(true);
+
+        } else { // 신규 사용자
+
+        }
+    }
+
+    private void checkInputFields() {
+        String type = typeText.getText().toString().trim();
+        String number = numberText.getText().toString().trim();
+        String mileage = mileageText.getText().toString().trim();
+
+        if (!type.isEmpty() && !number.isEmpty() && !mileage.isEmpty() && legalEntity != null) {
+            // Change button color to red
+            button.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.deepgreen));
+            button.setText("저장하기");
+            button.setEnabled(true);
+        } else {
+            button.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.grey));
+            button.setEnabled(false);
+        }
+    }
+
+
 }
