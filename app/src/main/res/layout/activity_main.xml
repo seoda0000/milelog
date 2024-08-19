@@ -128,7 +128,7 @@
             tools:layout_editor_absoluteX="20dp">
 
             <LinearLayout
-                android:id="@+id/linearLayout"
+                android:id="@+id/mainBannerBtn"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:background="@drawable/round_rectangle"
