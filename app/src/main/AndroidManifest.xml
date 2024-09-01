@@ -19,7 +19,7 @@
             android:name=".LogActivity"
             android:exported="false" />
         <activity
-            android:name=".LocationActivity"
+            android:name=".PlaceActivity"
             android:exported="false" />
         <activity
             android:name=".CarActivity"

@@ -6,13 +6,14 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-import com.medistep.milelog.dao.Car;
-import com.medistep.milelog.dao.Driver;
+import com.medistep.milelog.data.pref.CarPref;
+import com.medistep.milelog.data.pref.DriverPref;
 import com.medistep.milelog.databinding.ActivityMainBinding;
+import com.medistep.milelog.models.Car;
+import com.medistep.milelog.models.Driver;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -26,8 +27,11 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         View view = binding.getRoot();
         setContentView(view);
-        driver = Driver.getInstance(this);
-        car = Car.getInstance(this);
+        DriverPref driverPref = new DriverPref(this);
+        CarPref carPref = new CarPref(this);
+
+        driver = driverPref.loadDriver();
+        car = carPref.loadCar();
         checkDriverPreference();
         initView();
     }
@@ -49,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         binding.mainButtonLocation.setOnClickListener(v->{
-            Intent intent = new Intent(MainActivity.this, LocationActivity.class);
+            Intent intent = new Intent(MainActivity.this, PlaceActivity.class);
             startActivity(intent);
         });
 
@@ -62,7 +66,7 @@ public class MainActivity extends AppCompatActivity {
     private void checkDriverPreference() {
 
         if (driver.getName() != null) { // 기존 사용자
-            binding.mainTextHello.setText("좋은 하루 보내세요, "+driver.getName()+"님 \uD83D\uDC4B");
+            binding.mainTextHello.setText("좋은 하루 보내세요, "+ driver.getName()+"님 \uD83D\uDC4B");
 
             if (car.getNumber() != null) { // 기존 차량
                 binding.mainDistanceText.setText(String.valueOf(car.getTotalMileage())+"km");

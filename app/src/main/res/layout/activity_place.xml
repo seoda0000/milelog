@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".LocationActivity"
+    tools:context=".PlaceActivity"
     android:padding="20dp">
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/title"
@@ -38,5 +38,5 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/title"
-        app:srcCompat="@drawable/img_no_location" />
+        app:srcCompat="@drawable/img_no_place" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -12,14 +12,17 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
 
-import com.medistep.milelog.dao.Car;
-import com.medistep.milelog.dao.Driver;
+import com.medistep.milelog.data.pref.CarPref;
+import com.medistep.milelog.data.pref.DriverPref;
 import com.medistep.milelog.databinding.ActivityCarBinding;
+import com.medistep.milelog.models.Car;
+import com.medistep.milelog.models.Driver;
 
 public class CarActivity extends AppCompatActivity {
 
     private ActivityCarBinding binding;
     private Driver driver;
+    private CarPref carPref;
     private Car car;
 
     private EditText typeText;
@@ -37,8 +40,10 @@ public class CarActivity extends AppCompatActivity {
         View view = binding.getRoot();
         setContentView(view);
 
-        driver = Driver.getInstance(this);
-        car = Car.getInstance(this);
+        DriverPref driverPref = new DriverPref(this);
+        carPref = new CarPref(this);
+        driver = driverPref.loadDriver();
+        car = carPref.loadCar();
 
         initView();
 
@@ -93,6 +98,7 @@ public class CarActivity extends AppCompatActivity {
             car.setNumber(numberText.getText().toString());
             car.setLegalEntity(legalEntity);
             car.setTotalMileage(Long.parseLong(mileageText.getText().toString()));
+            carPref.saveCar(car);
 
 
             if (driver.getName() != null) {

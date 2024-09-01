@@ -1,7 +1,6 @@
 package com.medistep.milelog;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -9,17 +8,14 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
-import com.medistep.milelog.dao.Car;
-import com.medistep.milelog.dao.Driver;
+import com.medistep.milelog.data.pref.CarPref;
+import com.medistep.milelog.data.pref.DriverPref;
 import com.medistep.milelog.databinding.ActivityDriverBinding;
-import com.medistep.milelog.databinding.ActivityMainBinding;
+import com.medistep.milelog.models.Car;
+import com.medistep.milelog.models.Driver;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -27,6 +23,7 @@ import java.time.temporal.ChronoUnit;
 public class DriverActivity extends AppCompatActivity {
 
     private ActivityDriverBinding binding;
+    private DriverPref driverPref;
     private Driver driver;
     private Car car;
 
@@ -42,8 +39,10 @@ public class DriverActivity extends AppCompatActivity {
         View view = binding.getRoot();
         setContentView(view);
 
-        driver = Driver.getInstance(this);
-        car = Car.getInstance(this);
+        driverPref = new DriverPref(this);
+        driver = driverPref.loadDriver();
+        CarPref carPref = new CarPref(this);
+        car = carPref.loadCar();
         initView();
     }
 
@@ -80,6 +79,7 @@ public class DriverActivity extends AppCompatActivity {
             if (driver.getJoinDate() == null) {
                 driver.setJoinDate(LocalDate.now());
             }
+            driverPref.saveDriver(driver);
 
             if (car.getNumber() != null) {
                 // 모든 스택을 다 지우고 Main으로

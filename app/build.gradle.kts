@@ -47,5 +47,6 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
 
     implementation("com.airbnb.android:lottie:6.0.0")
+    implementation("androidx.sqlite:sqlite:2.2.0")
 }
 

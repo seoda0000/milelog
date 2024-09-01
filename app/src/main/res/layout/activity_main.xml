@@ -260,7 +260,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/icon_round_location" />
+                app:srcCompat="@drawable/icon_round_place" />
 
             <TextView
                 android:id="@+id/main_button_location_text"
