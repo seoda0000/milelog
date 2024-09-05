@@ -5,6 +5,7 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
+import com.medistep.milelog.data.db.DatabaseHelper;
 import com.medistep.milelog.models.Place;
 
 import java.util.ArrayList;

@@ -53,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         binding.mainButtonLocation.setOnClickListener(v->{
-            Intent intent = new Intent(MainActivity.this, PlaceActivity.class);
+            Intent intent = new Intent(MainActivity.this, PlaceListActivity.class);
             startActivity(intent);
         });
 
