@@ -6,7 +6,7 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
 import com.medistep.milelog.data.db.DatabaseHelper;
-import com.medistep.milelog.models.Log;
+import com.medistep.milelog.model.Log;
 
 import java.util.ArrayList;
 import java.util.List;

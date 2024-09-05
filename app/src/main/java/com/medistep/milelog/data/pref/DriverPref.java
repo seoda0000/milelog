@@ -3,7 +3,7 @@ package com.medistep.milelog.data.pref;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import com.medistep.milelog.models.Driver;
+import com.medistep.milelog.model.Driver;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;

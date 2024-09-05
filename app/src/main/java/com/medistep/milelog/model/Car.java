@@ -1,4 +1,4 @@
-package com.medistep.milelog.models;
+package com.medistep.milelog.model;
 
 public class Car {
     private String type;

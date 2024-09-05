@@ -6,8 +6,10 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
 import com.medistep.milelog.data.db.DatabaseHelper;
-import com.medistep.milelog.models.Place;
+import com.medistep.milelog.model.Place;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,8 +35,9 @@ public class PlaceDAO {
                 int isStarred = cursor.getInt(cursor.getColumnIndexOrThrow("is_starred"));
                 String category = cursor.getString(cursor.getColumnIndexOrThrow("category"));
                 String memo = cursor.getString(cursor.getColumnIndexOrThrow("memo"));
+                String lastVisitDate = cursor.getString(cursor.getColumnIndexOrThrow("last_visit_date"));  // 최근 방문 날짜 읽기
 
-                places.add(new Place(pk, name, address, isStarred == 1, category, memo));
+                places.add(new Place(pk, name, address, isStarred == 1, category, memo, lastVisitDate));
             } while (cursor.moveToNext());
         }
         cursor.close();
@@ -52,8 +55,9 @@ public class PlaceDAO {
             int isStarred = cursor.getInt(cursor.getColumnIndexOrThrow("is_starred"));
             String category = cursor.getString(cursor.getColumnIndexOrThrow("category"));
             String memo = cursor.getString(cursor.getColumnIndexOrThrow("memo"));
+            String lastVisitDate = cursor.getString(cursor.getColumnIndexOrThrow("last_visit_date"));  // 최근 방문 날짜 읽기
             cursor.close();
-            return new Place(pk, name, address, isStarred == 1, category, memo);
+            return new Place(pk, name, address, isStarred == 1, category, memo, lastVisitDate);
         }
         if (cursor != null) {
             cursor.close();
@@ -69,18 +73,26 @@ public class PlaceDAO {
         values.put("is_starred", isStarred ? 1 : 0);
         values.put("category", category);
         values.put("memo", memo);
+        LocalDate today = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        String formattedDate = today.format(formatter);
+        values.put("last_visit_date", formattedDate);
 
         db.insert("place", null, values);
     }
 
     // Place 업데이트
-    public int updatePlace(int placePk, String name, String address, boolean isStarred, String category, String memo) {
+    public int updatePlace(int placePk, String name, String address, boolean isStarred, String category, String memo, String lastVisitDate) {
         ContentValues values = new ContentValues();
         values.put("name", name);
         values.put("address", address);
         values.put("is_starred", isStarred ? 1 : 0);
         values.put("category", category);
         values.put("memo", memo);
+        LocalDate today = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        String formattedDate = today.format(formatter);
+        values.put("last_visit_date", formattedDate);
 
         return db.update("place", values, "place_pk = ?", new String[]{String.valueOf(placePk)});
     }

@@ -3,7 +3,7 @@ package com.medistep.milelog.data.pref;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import com.medistep.milelog.models.Car;
+import com.medistep.milelog.model.Car;
 
 public class CarPref {
     private static final String PREFS_NAME = "DriverPrefs";

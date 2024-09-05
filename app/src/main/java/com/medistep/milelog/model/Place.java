@@ -1,25 +1,27 @@
-package com.medistep.milelog.models;
+package com.medistep.milelog.model;
 
 public class Place {
-    private Integer placePk;
+    private int placePk;
     private String name;
     private String address;
     private boolean isStarred;
-    private String category;  // 추가된 필드
-    private String memo;      // 추가된 필드
+    private String category;
+    private String memo;
+    private String lastVisitDate; // 최근 방문 날짜 필드 추가
 
     // 생성자
-    public Place(Integer placePk, String name, String address, boolean isStarred, String category, String memo) {
+    public Place(int placePk, String name, String address, boolean isStarred, String category, String memo, String lastVisitDate) {
         this.placePk = placePk;
         this.name = name;
         this.address = address;
         this.isStarred = isStarred;
         this.category = category;
         this.memo = memo;
+        this.lastVisitDate = lastVisitDate;  // 필드 추가
     }
 
     // 게터 및 세터 메서드
-    public Integer getPlacePk() {
+    public int getPlacePk() {
         return placePk;
     }
 
@@ -67,6 +69,14 @@ public class Place {
         this.memo = memo;
     }
 
+    public String getLastVisitDate() {
+        return lastVisitDate;
+    }
+
+    public void setLastVisitDate(String lastVisitDate) {
+        this.lastVisitDate = lastVisitDate;
+    }
+
     @Override
     public String toString() {
         return "Place{" +
@@ -76,6 +86,7 @@ public class Place {
                 ", isStarred=" + isStarred +
                 ", category='" + category + '\'' +
                 ", memo='" + memo + '\'' +
+                ", lastVisitDate='" + lastVisitDate + '\'' +
                 '}';
     }
 }

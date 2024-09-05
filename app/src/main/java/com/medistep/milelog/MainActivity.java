@@ -12,8 +12,8 @@ import androidx.core.content.ContextCompat;
 import com.medistep.milelog.data.pref.CarPref;
 import com.medistep.milelog.data.pref.DriverPref;
 import com.medistep.milelog.databinding.ActivityMainBinding;
-import com.medistep.milelog.models.Car;
-import com.medistep.milelog.models.Driver;
+import com.medistep.milelog.model.Car;
+import com.medistep.milelog.model.Driver;
 
 public class MainActivity extends AppCompatActivity {
 
