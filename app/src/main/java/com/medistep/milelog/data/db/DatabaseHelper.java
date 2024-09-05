@@ -14,8 +14,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             "place_pk INTEGER PRIMARY KEY AUTOINCREMENT," +
             "name TEXT NOT NULL," +
             "address TEXT NOT NULL," +
-            "is_starred INTEGER NOT NULL CHECK(is_starred IN (0, 1))" +
+            "is_starred INTEGER NOT NULL CHECK(is_starred IN (0, 1))," +
+            "category TEXT," +  // 추가된 필드
+            "memo TEXT" +       // 추가된 필드
             ");";
+
 
     private static final String CREATE_LOG_TABLE = "CREATE TABLE log (" +
             "log_pk INTEGER PRIMARY KEY AUTOINCREMENT," +
