@@ -64,10 +64,14 @@
         android:id="@+id/placeFAB"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="4dp"
         android:clickable="true"
+        app:backgroundTint="@color/deepgreen"
         android:src="@drawable/icon_add"
+        app:tint="@color/white"
+        app:fabSize="normal"
+        app:shapeAppearanceOverlay="@style/FabRoundShape"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

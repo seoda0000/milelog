@@ -2,6 +2,12 @@
 <resources>
 
 
+    <!-- 둥근 모양의 Shape Appearance 정의 -->
+    <style name="FabRoundShape" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item> <!-- 50%로 설정하여 원형 모양 -->
+    </style>
+
 
     <style name="BottomSheetLine">
         <item name="android:layout_width">80dp</item>

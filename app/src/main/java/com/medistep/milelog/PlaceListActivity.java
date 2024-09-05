@@ -46,27 +46,16 @@ public class PlaceListActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // PlaceDAO 초기화
+        // DAO와 리스트 초기화
         placeDAO = new PlaceDAO(this);
-        placeList = placeDAO.getAllPlaces();
-        filteredPlaceList = new ArrayList<>(placeList); // 필터링된 리스트 초기화
-
+        placeList = new ArrayList<>();
+        filteredPlaceList = new ArrayList<>();
 
         // RecyclerView 설정
         recyclerView = findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        // Place 리스트가 비었을 때 이미지 표시, 그렇지 않으면 RecyclerView 표시
-        if (placeList.isEmpty()) {
-            recyclerView.setVisibility(View.GONE);
-            binding.imgNoLocation.setVisibility(View.VISIBLE);
-             } else {
-            recyclerView.setVisibility(View.VISIBLE);
-            binding.imgNoLocation.setVisibility(View.GONE);
-            // 어댑터 설정
-            placeAdapter = new PlaceAdapter(filteredPlaceList);
-            recyclerView.setAdapter(placeAdapter);
-        }
+
 
         // 검색 EditText 설정
         searchEditText = findViewById(R.id.searchEditText);
@@ -86,6 +75,42 @@ public class PlaceListActivity extends AppCompatActivity {
                 // Do nothing
             }
         });
+
+        // 초기 데이터 불러오기
+        loadPlaces();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadPlaces();  // 데이터 새로고침
+    }
+
+    // 데이터를 다시 불러오는 메서드
+    private void loadPlaces() {
+        placeList = placeDAO.getAllPlaces();  // Place 데이터를 DB에서 다시 가져옴
+
+        // Place 리스트가 비었을 때 이미지 표시, 그렇지 않으면 RecyclerView 표시
+        if (placeList.isEmpty()) {
+            recyclerView.setVisibility(View.GONE);
+            binding.imgNoLocation.setVisibility(View.VISIBLE);
+        } else {
+            recyclerView.setVisibility(View.VISIBLE);
+            binding.imgNoLocation.setVisibility(View.GONE);
+
+            filteredPlaceList.clear();
+            filteredPlaceList.addAll(placeList);  // 필터링 리스트도 업데이트
+            // 어댑터 설정
+            if (placeAdapter == null) {
+                placeAdapter = new PlaceAdapter(filteredPlaceList);
+                recyclerView.setAdapter(placeAdapter);
+            } else {
+                placeAdapter.notifyDataSetChanged();  // 어댑터에 데이터 변경 알림
+            }
+        }
+
+
+
     }
 
     // 초성으로 필터링
