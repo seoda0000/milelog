@@ -28,9 +28,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             "place_start INTEGER NOT NULL," +
             "place_end INTEGER NOT NULL," +
             "date TEXT NOT NULL," +
+            "memo TEXT,"+
             "FOREIGN KEY (place_start) REFERENCES place(place_pk)," +
             "FOREIGN KEY (place_end) REFERENCES place(place_pk)" +
             ");";
+
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -38,6 +40,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
+        db.execSQL("PRAGMA foreign_keys = ON;");  // 외래 키 지원 활성화
         db.execSQL(CREATE_PLACE_TABLE);
         db.execSQL(CREATE_LOG_TABLE);
     }

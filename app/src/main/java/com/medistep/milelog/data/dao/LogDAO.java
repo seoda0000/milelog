@@ -15,12 +15,13 @@ public class LogDAO {
 
     private SQLiteDatabase db;
 
+    // 생성자: 데이터베이스를 초기화합니다.
     public LogDAO(Context context) {
         DatabaseHelper dbHelper = new DatabaseHelper(context);
         this.db = dbHelper.getWritableDatabase();
     }
 
-    // 로그 추가
+    // 로그 삽입
     public long insertLog(Log log) {
         ContentValues values = new ContentValues();
         values.put("mile_start", log.getMileStart());
@@ -28,8 +29,9 @@ public class LogDAO {
         values.put("place_start", log.getPlaceStart());
         values.put("place_end", log.getPlaceEnd());
         values.put("date", log.getDate());
+        values.put("memo", log.getMemo());  // memo 필드 추가
 
-        return db.insert("log", null, values);
+        return db.insert("log", null, values);  // 로그 삽입
     }
 
     // 모든 로그 가져오기
@@ -39,14 +41,15 @@ public class LogDAO {
 
         if (cursor.moveToFirst()) {
             do {
-                int logPk = cursor.getInt(cursor.getColumnIndexOrThrow("log_pk"));
-                int mileStart = cursor.getInt(cursor.getColumnIndexOrThrow("mile_start"));
-                int mileEnd = cursor.getInt(cursor.getColumnIndexOrThrow("mile_end"));
-                int placeStart = cursor.getInt(cursor.getColumnIndexOrThrow("place_start"));
-                int placeEnd = cursor.getInt(cursor.getColumnIndexOrThrow("place_end"));
+                Integer logPk = cursor.getInt(cursor.getColumnIndexOrThrow("log_pk"));
+                Integer mileStart = cursor.getInt(cursor.getColumnIndexOrThrow("mile_start"));
+                Integer mileEnd = cursor.getInt(cursor.getColumnIndexOrThrow("mile_end"));
+                Integer placeStart = cursor.getInt(cursor.getColumnIndexOrThrow("place_start"));
+                Integer placeEnd = cursor.getInt(cursor.getColumnIndexOrThrow("place_end"));
                 String date = cursor.getString(cursor.getColumnIndexOrThrow("date"));
+                String memo = cursor.getString(cursor.getColumnIndexOrThrow("memo"));  // memo 읽기
 
-                logs.add(new Log(logPk, mileStart, mileEnd, placeStart, placeEnd, date));
+                logs.add(new Log(logPk, mileStart, mileEnd, placeStart, placeEnd, date, memo));
             } while (cursor.moveToNext());
         }
         cursor.close();
@@ -54,19 +57,21 @@ public class LogDAO {
     }
 
     // 특정 로그 가져오기
-    public Log getLog(int logPk) {
+    public Log getLog(Integer logPk) {
         Cursor cursor = db.query("log", null, "log_pk = ?", new String[]{String.valueOf(logPk)}, null, null, null);
 
         if (cursor != null && cursor.moveToFirst()) {
-            int mileStart = cursor.getInt(cursor.getColumnIndexOrThrow("mile_start"));
-            int mileEnd = cursor.getInt(cursor.getColumnIndexOrThrow("mile_end"));
-            int placeStart = cursor.getInt(cursor.getColumnIndexOrThrow("place_start"));
-            int placeEnd = cursor.getInt(cursor.getColumnIndexOrThrow("place_end"));
+            Integer mileStart = cursor.getInt(cursor.getColumnIndexOrThrow("mile_start"));
+            Integer mileEnd = cursor.getInt(cursor.getColumnIndexOrThrow("mile_end"));
+            Integer placeStart = cursor.getInt(cursor.getColumnIndexOrThrow("place_start"));
+            Integer placeEnd = cursor.getInt(cursor.getColumnIndexOrThrow("place_end"));
             String date = cursor.getString(cursor.getColumnIndexOrThrow("date"));
+            String memo = cursor.getString(cursor.getColumnIndexOrThrow("memo"));  // memo 읽기
 
             cursor.close();
-            return new Log(logPk, mileStart, mileEnd, placeStart, placeEnd, date);
+            return new Log(logPk, mileStart, mileEnd, placeStart, placeEnd, date, memo);
         }
+
         if (cursor != null) {
             cursor.close();
         }
@@ -81,12 +86,13 @@ public class LogDAO {
         values.put("place_start", log.getPlaceStart());
         values.put("place_end", log.getPlaceEnd());
         values.put("date", log.getDate());
+        values.put("memo", log.getMemo());  // memo 필드 업데이트
 
         return db.update("log", values, "log_pk = ?", new String[]{String.valueOf(log.getLogPk())});
     }
 
     // 로그 삭제
-    public int deleteLog(int logPk) {
+    public int deleteLog(Integer logPk) {
         return db.delete("log", "log_pk = ?", new String[]{String.valueOf(logPk)});
     }
 }
