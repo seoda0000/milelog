@@ -4,24 +4,42 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
+
     <LinearLayout
         android:id="@+id/linearLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/round_text_rectangle"
-        android:orientation="vertical"
+        style="@style/LinearEditTextContainer"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
 
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/recentVisitTag"
+                style="@style/TagAppCompatButton"
+                android:layout_width="50dp"
+                android:backgroundTint="@color/orange"
+                android:text="최근 방문" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/categoryTag"
+                style="@style/TagAppCompatButton"
+                android:layout_width="40dp"
+                android:text="거래처" />
+        </LinearLayout>
+
+
         <TextView
             android:id="@+id/nameTextView"
+            style="@style/H2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Place Name"
-            style="@style/H3"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -29,25 +47,28 @@
 
         <TextView
             android:id="@+id/addressTextView"
+            style="@style/H3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Place Address"
-            style="@style/H4"
+            android:textStyle="normal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/nameTextView" />
 
-        <TextView
-            android:id="@+id/categoryTextView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Category"
-            style="@style/H4"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/addressTextView" />
-
     </LinearLayout>
+
+
+    <ImageButton
+        android:id="@+id/starButton"
+        style="@style/Icon"
+        android:layout_margin="15dp"
+        android:adjustViewBounds="true"
+        android:background="@android:color/transparent"
+        android:scaleType="fitCenter"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/icon_star_fill" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

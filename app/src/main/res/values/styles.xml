@@ -57,7 +57,7 @@
     <style name="H4" parent="Font">
         <item name="android:textSize">14sp</item>
     </style>
-    <style name="CustomEditText">
+    <style name="CustomEditText" parent="H2">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:background">@android:color/transparent</item>
