@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 
@@ -17,6 +16,8 @@ import com.medistep.milelog.data.dao.PlaceDAO;
 import com.medistep.milelog.databinding.ActivityPlaceListBinding;
 import com.medistep.milelog.model.Place;
 import com.medistep.milelog.util.HangulUtils;
+import com.medistep.milelog.util.IntentTag;
+import com.medistep.milelog.util.PlaceType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,12 +34,16 @@ public class PlaceListActivity extends AppCompatActivity {
     private List<Place> filteredPlaceList;
     private EditText searchEditText;
 
+    private String from;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityPlaceListBinding.inflate(getLayoutInflater());
         View view = binding.getRoot();
         setContentView(view);
+
+        from = getIntent().getStringExtra(IntentTag.PLACE_LIST);
 
         //FAB
         binding.placeFAB.setOnClickListener(v->{
@@ -76,6 +81,9 @@ public class PlaceListActivity extends AppCompatActivity {
             }
         });
 
+
+
+
         // 초기 데이터 불러오기
         loadPlaces();
     }
@@ -102,7 +110,24 @@ public class PlaceListActivity extends AppCompatActivity {
             filteredPlaceList.addAll(placeList);  // 필터링 리스트도 업데이트
             // 어댑터 설정
             if (placeAdapter == null) {
-                placeAdapter = new PlaceAdapter(filteredPlaceList);
+                // 어댑터 설정
+                placeAdapter = new PlaceAdapter(filteredPlaceList, position -> {
+                    Place selectedPlace = filteredPlaceList.get(position);
+
+                    if (from.equals(PlaceType.START)||from.equals(PlaceType.END)) {
+                        // 선택한 Place 객체를 이전 Activity로 전달하고 Activity 종료
+                        Intent resultIntent = new Intent();
+                        resultIntent.putExtra(IntentTag.RECORD_PLACE, selectedPlace);  // Place 객체 전달
+                        resultIntent.putExtra(IntentTag.RECORD_PLACE_TYPE, from);
+                        setResult(RESULT_OK, resultIntent);  // RESULT_OK 상태로 설정
+                        finish();  // Activity 종료
+                    } else {
+                        // PlaceDetailPage로 이동
+                        Intent intent = new Intent(PlaceListActivity.this, PlaceAddActivity.class);
+                        intent.putExtra("place", selectedPlace);  // Place 객체 전달
+                        startActivity(intent);
+                    }
+                });
                 recyclerView.setAdapter(placeAdapter);
             } else {
                 placeAdapter.notifyDataSetChanged();  // 어댑터에 데이터 변경 알림

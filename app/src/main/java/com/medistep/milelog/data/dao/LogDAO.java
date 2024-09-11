@@ -29,7 +29,7 @@ public class LogDAO {
         values.put("place_start", log.getPlaceStart());
         values.put("place_end", log.getPlaceEnd());
         values.put("date", log.getDate());
-        values.put("memo", log.getMemo());  // memo 필드 추가
+        values.put("category", log.getCategory());
 
         return db.insert("log", null, values);  // 로그 삽입
     }
@@ -47,9 +47,9 @@ public class LogDAO {
                 Integer placeStart = cursor.getInt(cursor.getColumnIndexOrThrow("place_start"));
                 Integer placeEnd = cursor.getInt(cursor.getColumnIndexOrThrow("place_end"));
                 String date = cursor.getString(cursor.getColumnIndexOrThrow("date"));
-                String memo = cursor.getString(cursor.getColumnIndexOrThrow("memo"));  // memo 읽기
+                String category = cursor.getString(cursor.getColumnIndexOrThrow("category"));  // category 읽기
 
-                logs.add(new Log(logPk, mileStart, mileEnd, placeStart, placeEnd, date, memo));
+                logs.add(new Log(logPk, mileStart, mileEnd, placeStart, placeEnd, date, category));
             } while (cursor.moveToNext());
         }
         cursor.close();
@@ -66,10 +66,10 @@ public class LogDAO {
             Integer placeStart = cursor.getInt(cursor.getColumnIndexOrThrow("place_start"));
             Integer placeEnd = cursor.getInt(cursor.getColumnIndexOrThrow("place_end"));
             String date = cursor.getString(cursor.getColumnIndexOrThrow("date"));
-            String memo = cursor.getString(cursor.getColumnIndexOrThrow("memo"));  // memo 읽기
+            String category = cursor.getString(cursor.getColumnIndexOrThrow("category"));
 
             cursor.close();
-            return new Log(logPk, mileStart, mileEnd, placeStart, placeEnd, date, memo);
+            return new Log(logPk, mileStart, mileEnd, placeStart, placeEnd, date, category);
         }
 
         if (cursor != null) {
@@ -86,7 +86,7 @@ public class LogDAO {
         values.put("place_start", log.getPlaceStart());
         values.put("place_end", log.getPlaceEnd());
         values.put("date", log.getDate());
-        values.put("memo", log.getMemo());  // memo 필드 업데이트
+        values.put("category", log.getCategory());  // memo 필드 업데이트
 
         return db.update("log", values, "log_pk = ?", new String[]{String.valueOf(log.getLogPk())});
     }

@@ -28,7 +28,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             "place_start INTEGER NOT NULL," +
             "place_end INTEGER NOT NULL," +
             "date TEXT NOT NULL," +
-            "memo TEXT,"+
+            "category TEXT,"+
             "FOREIGN KEY (place_start) REFERENCES place(place_pk)," +
             "FOREIGN KEY (place_end) REFERENCES place(place_pk)" +
             ");";

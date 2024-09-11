@@ -7,17 +7,19 @@ public class Log {
     private Integer placeStart;
     private Integer placeEnd;
     private String date;
-    private String memo;  // memo 필드 추가
+    private String category;
 
     // 생성자
-    public Log(Integer logPk, Integer mileStart, Integer mileEnd, Integer placeStart, Integer placeEnd, String date, String memo) {
+    public Log() {
+    }
+    public Log(Integer logPk, Integer mileStart, Integer mileEnd, Integer placeStart, Integer placeEnd, String date, String category) {
         this.logPk = logPk;
         this.mileStart = mileStart;
         this.mileEnd = mileEnd;
         this.placeStart = placeStart;
         this.placeEnd = placeEnd;
         this.date = date;
-        this.memo = memo;  // memo 필드 초기화
+        this.category = category;
     }
 
     // 게터 및 세터 메서드
@@ -69,12 +71,12 @@ public class Log {
         this.date = date;
     }
 
-    public String getMemo() {
-        return memo;
+    public String getCategory() {
+        return category;
     }
 
-    public void setMemo(String memo) {
-        this.memo = memo;
+    public void setCategory(String category) {
+        this.category = category;
     }
 
     @Override
@@ -86,7 +88,7 @@ public class Log {
                 ", placeStart=" + placeStart +
                 ", placeEnd=" + placeEnd +
                 ", date='" + date + '\'' +
-                ", memo='" + memo + '\'' +  // memo 출력 추가
+                ", category='" + category + '\'' +
                 '}';
     }
 }

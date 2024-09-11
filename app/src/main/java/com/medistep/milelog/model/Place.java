@@ -1,6 +1,10 @@
 package com.medistep.milelog.model;
 
-public class Place {
+import android.os.Parcel;
+import java.io.Serializable;
+
+
+public class Place implements Serializable {
     private int placePk;
     private String name;
     private String address;
@@ -19,6 +23,7 @@ public class Place {
         this.memo = memo;
         this.lastVisitDate = lastVisitDate;  // 필드 추가
     }
+
 
     // 게터 및 세터 메서드
     public int getPlacePk() {
