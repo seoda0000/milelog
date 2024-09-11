@@ -56,9 +56,7 @@
             android:text="함께 시작해볼까요? 🐾" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/round_text_rectangle">
+            style="@style/IconEditTextContainer">
 
             <ImageView
                 android:id="@+id/nameIcon"
@@ -70,7 +68,7 @@
 
             <EditText
                 android:id="@+id/typeText"
-                style="@style/CustomEditText"
+                style="@style/IconEditText"
                 android:hint="차종을 입력해주세요"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -81,9 +79,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/round_text_rectangle">
+            style="@style/IconEditTextContainer">
 
             <ImageView
                 android:id="@+id/companyIcon"
@@ -95,7 +91,7 @@
 
             <EditText
                 android:id="@+id/numberText"
-                style="@style/CustomEditText"
+                style="@style/IconEditText"
                 android:hint="차량번호를 입력해주세요"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -177,9 +173,7 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/round_text_rectangle">
+            style="@style/IconEditTextContainer">
 
             <ImageView
                 android:id="@+id/dashBoardIcon"
@@ -191,7 +185,7 @@
 
             <EditText
                 android:id="@+id/mileageText"
-                style="@style/CustomEditText"
+                style="@style/IconEditText"
                 android:inputType="number"
                 android:hint="현재 누적 주행거리를 입력해주세요"
                 app:layout_constraintBottom_toBottomOf="parent"

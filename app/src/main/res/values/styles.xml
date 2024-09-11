@@ -58,11 +58,22 @@
         <item name="android:textSize">14sp</item>
     </style>
     <style name="CustomEditText">
-        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_margin">10dp</item>
         <item name="android:background">@android:color/transparent</item>
         <item name="android:inputType">text</item>
         <item name="android:textStyle">bold</item>
+    </style>
+    <style name="IconEditText" parent="CustomEditText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_marginLeft">10dp</item>
+    </style>
+
+    <style name="IconEditTextContainer" >
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">20dp</item>
+        <item name="android:padding">20dp</item>
+        <item name="android:background">@drawable/round_text_rectangle</item>
     </style>
 </resources>

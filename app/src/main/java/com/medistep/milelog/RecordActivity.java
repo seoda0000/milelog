@@ -47,6 +47,8 @@ public class RecordActivity extends AppCompatActivity {
                             if (selectedPlace != null) {
                                 if (type.equals(PlaceType.START)) {
                                     binding.placeStartText.setText(selectedPlace.getName());
+                                    binding.placeStartAddress.setText(selectedPlace.getAddress());
+                                    binding.placeStartAddress.setVisibility(View.VISIBLE);
                                     log.setPlaceStart(selectedPlace.getPlacePk());
                                 } else {
                                     binding.placeEndText.setText(selectedPlace.getName());

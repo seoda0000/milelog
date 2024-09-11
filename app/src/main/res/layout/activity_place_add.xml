@@ -42,9 +42,7 @@
 
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/round_text_rectangle">
+            style="@style/IconEditTextContainer">
 
             <ImageView
                 android:id="@+id/nameIcon"
@@ -56,7 +54,7 @@
 
             <EditText
                 android:id="@+id/nameText"
-                style="@style/CustomEditText"
+                style="@style/IconEditText"
                 android:hint="방문처 이름을 입력해주세요"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -67,9 +65,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/round_text_rectangle">
+            style="@style/IconEditTextContainer">
 
             <ImageView
                 android:id="@+id/companyIcon"
@@ -81,7 +77,7 @@
 
             <EditText
                 android:id="@+id/categoryText"
-                style="@style/CustomEditText"
+                style="@style/IconEditText"
                 android:hint="분류를 선택해주세요"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -92,9 +88,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/round_text_rectangle">
+            style="@style/IconEditTextContainer">
 
             <ImageView
                 android:id="@+id/emailIcon"
@@ -106,7 +100,7 @@
 
             <EditText
                 android:id="@+id/addressText"
-                style="@style/CustomEditText"
+                style="@style/IconEditText"
                 android:hint="도로명 주소를 입력해주세요"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -117,9 +111,7 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/round_text_rectangle">
+            style="@style/IconEditTextContainer">
 
             <ImageView
                 android:id="@+id/memoIcon"
@@ -131,7 +123,7 @@
 
             <EditText
                 android:id="@+id/memoText"
-                style="@style/CustomEditText"
+                style="@style/IconEditText"
                 android:hint="도로명 주소를 입력해주세요"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
