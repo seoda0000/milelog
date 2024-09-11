@@ -69,11 +69,29 @@
         <item name="android:layout_marginLeft">10dp</item>
     </style>
 
+
     <style name="IconEditTextContainer" >
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginBottom">20dp</item>
         <item name="android:padding">20dp</item>
         <item name="android:background">@drawable/round_text_rectangle</item>
+    </style>
+
+    <style name="LinearEditTextContainer" parent="IconEditTextContainer">
+        <item name="android:orientation">vertical</item>
+    </style>
+
+
+    <style name="TagAppCompatButton">
+        <item name="android:layout_height">20dp</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:background">@drawable/tag</item>
+        <item name="android:backgroundTint">@color/deepgreen</item>
+        <item name="android:enabled">false</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">10dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:layout_marginRight">10dp</item>
     </style>
 </resources>

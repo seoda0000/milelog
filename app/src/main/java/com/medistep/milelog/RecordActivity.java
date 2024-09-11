@@ -52,8 +52,10 @@ public class RecordActivity extends AppCompatActivity {
                                     log.setPlaceStart(selectedPlace.getPlacePk());
                                 } else {
                                     binding.placeEndText.setText(selectedPlace.getName());
-                                    log.setPlaceEnd(selectedPlace.getPlacePk());
+                                    binding.placeEndAddress.setText(selectedPlace.getAddress());
+                                    binding.placeEndAddress.setVisibility(View.VISIBLE);
                                     binding.categoryText.setText(selectedPlace.getCategory());
+                                    log.setPlaceEnd(selectedPlace.getPlacePk());
                                     log.setCategory(selectedPlace.getCategory());
                                 }
 
