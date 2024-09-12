@@ -4,9 +4,9 @@ public class Car {
     private String type;
     private String number;
     private String legalEntity;
-    private long totalMileage;
+    private Integer totalMileage;
 
-    public Car(String type, String number, String legalEntity, long totalMileage) {
+    public Car(String type, String number, String legalEntity, Integer totalMileage) {
         this.type = type;
         this.number = number;
         this.legalEntity = legalEntity;
@@ -38,11 +38,11 @@ public class Car {
         this.legalEntity = legalEntity;
     }
 
-    public long getTotalMileage() {
+    public Integer getTotalMileage() {
         return totalMileage;
     }
 
-    public void setTotalMileage(long totalMileage) {
+    public void setTotalMileage(Integer totalMileage) {
         this.totalMileage = totalMileage;
     }
 

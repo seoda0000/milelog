@@ -22,7 +22,7 @@ public class CarPref {
         String type = sharedPreferences.getString(KEY_TYPE, null);
         String number = sharedPreferences.getString(KEY_NUMBER, null);
         String legalEntity = sharedPreferences.getString(KEY_LEGAL_ENTITY, null);
-        long totalMileage = sharedPreferences.getLong(KEY_TOTAL_MILEAGE, 0);
+        Integer totalMileage = sharedPreferences.getInt(KEY_TOTAL_MILEAGE, 0);
 
         return new Car(type, number, legalEntity, totalMileage);
     }
@@ -32,7 +32,7 @@ public class CarPref {
         editor.putString(KEY_TYPE, car.getType());
         editor.putString(KEY_NUMBER, car.getNumber());
         editor.putString(KEY_LEGAL_ENTITY, car.getLegalEntity());
-        editor.putLong(KEY_TOTAL_MILEAGE, car.getTotalMileage());
+        editor.putInt(KEY_TOTAL_MILEAGE, car.getTotalMileage());
         editor.apply();
     }
 
