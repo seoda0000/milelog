@@ -123,13 +123,18 @@ public class PlaceListActivity extends AppCompatActivity {
                 placeAdapter = new PlaceAdapter(filteredPlaceList, position -> {
                     Place selectedPlace = filteredPlaceList.get(position);
 
-                    if (from.equals(PlaceType.START) || from.equals(PlaceType.END)) {
+                    if (from.equals(PlaceType.START)) {
                         // 선택한 Place 객체를 이전 Activity로 전달하고 Activity 종료
                         Intent resultIntent = new Intent();
                         resultIntent.putExtra(IntentTag.RECORD_PLACE, selectedPlace);  // Place 객체 전달
                         resultIntent.putExtra(IntentTag.RECORD_PLACE_TYPE, from);
                         setResult(RESULT_OK, resultIntent);  // RESULT_OK 상태로 설정
                         finish();  // Activity 종료
+                    } else if (from.equals(PlaceType.END)) {
+                        // 선택한 Place 객체를 RecordEndActivity로 전달하고 Activity 종료
+                        Intent intent = new Intent(PlaceListActivity.this, RecordEndActivity.class);
+                        intent.putExtra(IntentTag.RECORD_PLACE, selectedPlace);  // Place 객체 전달
+                        startActivity(intent);
                     } else {
                         // PlaceDetailPage로 이동
                         Intent intent = new Intent(PlaceListActivity.this, PlaceAddActivity.class);

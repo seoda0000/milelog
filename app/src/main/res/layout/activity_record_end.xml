@@ -44,13 +44,6 @@
             android:orientation="horizontal">
 
             <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/recentVisitTag"
-                style="@style/TagAppCompatButton"
-                android:layout_width="50dp"
-                android:backgroundTint="@color/orange"
-                android:text="최근 방문" />
-
-            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/categoryTag"
                 style="@style/TagAppCompatButton"
                 android:layout_width="40dp"
@@ -83,24 +76,12 @@
     </LinearLayout>
 
 
-    <ImageButton
-        android:id="@+id/starButton"
-        style="@style/Icon"
-        android:layout_margin="15dp"
-        android:adjustViewBounds="true"
-        android:background="@android:color/transparent"
-        android:scaleType="fitCenter"
-        app:layout_constraintEnd_toEndOf="@+id/linearLayout"
-        app:layout_constraintTop_toTopOf="@+id/linearLayout"
-        app:srcCompat="@drawable/icon_star_fill" />
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/beforeButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginRight="10dp"
-        android:background="@drawable/round_rectangle"
-        android:backgroundTint="@color/backround"
+        android:background="@drawable/round_rectangle_background"
         app:layout_constraintEnd_toStartOf="@+id/afterButton"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/linearLayout">
@@ -115,7 +96,7 @@
             app:srcCompat="@drawable/icon_avatar" />
 
         <TextView
-            android:id="@+id/textView3"
+            android:id="@+id/beforeButtonText"
             style="@style/H3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -133,8 +114,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginLeft="10dp"
-        android:background="@drawable/round_rectangle"
-        android:backgroundTint="@color/backround"
+        android:background="@drawable/round_rectangle_background"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/beforeButton"
         app:layout_constraintTop_toBottomOf="@+id/linearLayout">
@@ -149,6 +129,7 @@
             app:srcCompat="@drawable/icon_avatar" />
 
         <TextView
+            android:id="@+id/afterButtonText"
             style="@style/H3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -162,6 +143,8 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/endDistance"
+        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
