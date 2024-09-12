@@ -43,7 +43,10 @@ public class PlaceListActivity extends AppCompatActivity {
         View view = binding.getRoot();
         setContentView(view);
 
-        from = getIntent().getStringExtra(IntentTag.PLACE_LIST);
+        Intent intent = getIntent();
+        if (intent != null) {
+            from = intent.getStringExtra(IntentTag.PLACE_LIST);
+        }
 
 
         // DAO와 리스트 초기화
@@ -65,7 +68,9 @@ public class PlaceListActivity extends AppCompatActivity {
 
     private void initView() {
 
-        if (from.equals(PlaceType.START)) {
+        if (from == null) {
+
+        } else if (from.equals(PlaceType.START)) {
             binding.titleText.setText("출발지 입력");
         } else if (from.equals(PlaceType.END)) {
             binding.titleText.setText("도착지 입력");
@@ -123,7 +128,12 @@ public class PlaceListActivity extends AppCompatActivity {
                 placeAdapter = new PlaceAdapter(filteredPlaceList, position -> {
                     Place selectedPlace = filteredPlaceList.get(position);
 
-                    if (from.equals(PlaceType.START)) {
+                    if (from == null) {
+                        // PlaceDetailPage로 이동
+                        Intent intent = new Intent(PlaceListActivity.this, PlaceAddActivity.class);
+                        intent.putExtra(IntentTag.PLACE_ADD, selectedPlace);  // Place 객체 전달
+                        startActivity(intent);
+                    } else if (from.equals(PlaceType.START)) {
                         // 선택한 Place 객체를 RecordActivity로 전달하고 Activity 종료
                         Intent intent = new Intent(PlaceListActivity.this, RecordActivity.class);
                         intent.putExtra(IntentTag.RECORD_PLACE, selectedPlace);  // Place 객체 전달
@@ -136,11 +146,6 @@ public class PlaceListActivity extends AppCompatActivity {
                         // 선택한 Place 객체를 RecordEndActivity로 전달하고 Activity 종료
                         Intent intent = new Intent(PlaceListActivity.this, RecordEndActivity.class);
                         intent.putExtra(IntentTag.RECORD_PLACE, selectedPlace);  // Place 객체 전달
-                        startActivity(intent);
-                    } else {
-                        // PlaceDetailPage로 이동
-                        Intent intent = new Intent(PlaceListActivity.this, PlaceAddActivity.class);
-                        intent.putExtra("place", selectedPlace);  // Place 객체 전달
                         startActivity(intent);
                     }
                 });

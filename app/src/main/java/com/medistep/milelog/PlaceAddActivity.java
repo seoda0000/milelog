@@ -20,20 +20,22 @@ import androidx.core.view.WindowInsetsCompat;
 import com.medistep.milelog.data.dao.PlaceDAO;
 import com.medistep.milelog.databinding.ActivityMainBinding;
 import com.medistep.milelog.databinding.ActivityPlaceAddBinding;
+import com.medistep.milelog.model.Place;
+import com.medistep.milelog.util.IntentTag;
 
 import java.time.LocalDate;
 
 public class PlaceAddActivity extends AppCompatActivity {
 
-    ActivityPlaceAddBinding binding;
+    private ActivityPlaceAddBinding binding;
     private EditText nameEditText;
     private EditText addressEditText;
     private EditText categoryEditText;
     private EditText memoEditText;
     private CheckBox isStarredCheckBox;
     private Button saveButton;
-
     private PlaceDAO placeDAO;
+    private Place selectedPlace;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,16 +44,36 @@ public class PlaceAddActivity extends AppCompatActivity {
         View view = binding.getRoot();
         setContentView(view);
 
-        // View 참조
-        nameEditText = findViewById(R.id.nameText);
-        addressEditText = findViewById(R.id.addressText);
-        categoryEditText = findViewById(R.id.categoryText);
-        memoEditText = findViewById(R.id.memoText);
-        isStarredCheckBox = findViewById(R.id.isStarredCheckBox);
-        saveButton = findViewById(R.id.saveButton);
+        Intent intent = getIntent();
+        if (intent != null) {
+            selectedPlace = (Place) intent.getSerializableExtra(IntentTag.PLACE_ADD);
+        }
 
         // PlaceDAO 초기화
         placeDAO = new PlaceDAO(this);
+        initView();
+    }
+
+    private void initView() {
+        // View 참조
+        nameEditText = binding.nameText;
+        addressEditText = binding.addressText;
+        categoryEditText = binding.categoryText;
+        memoEditText = binding.memoText;
+        isStarredCheckBox = binding.isStarredCheckBox;
+        saveButton = binding.saveButton;
+
+        // 수정: 정보 채우기
+        if (selectedPlace != null) {
+            nameEditText.setText(selectedPlace.getName());
+            addressEditText.setText(selectedPlace.getAddress());
+            categoryEditText.setText(selectedPlace.getCategory());
+            memoEditText.setText(selectedPlace.getMemo());
+            if (selectedPlace.isStarred()) {
+                isStarredCheckBox.isChecked();
+            }
+            saveButton.setText("변경사항이 없습니다.");
+        }
 
 
         TextWatcher textWatcher = new TextWatcher() {
@@ -74,7 +96,6 @@ public class PlaceAddActivity extends AppCompatActivity {
         categoryEditText.addTextChangedListener(textWatcher);
 
 
-
         // 저장 버튼 클릭 리스너
         saveButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -86,14 +107,15 @@ public class PlaceAddActivity extends AppCompatActivity {
                 String memo = memoEditText.getText().toString();
                 boolean isStarred = isStarredCheckBox.isChecked();
 
-                // Place 추가
-                placeDAO.insertPlace(name, address, isStarred, category, memo);
-
-                // 저장 완료 메시지
-                Toast.makeText(PlaceAddActivity.this, "방문처가 저장되었습니다.", Toast.LENGTH_SHORT).show();
-
-                // 입력 완료 후 액티비티 종료
+                if (selectedPlace == null) { // 신규 장소 추가
+                    placeDAO.insertPlace(name, address, isStarred, category, memo);
+                    Toast.makeText(PlaceAddActivity.this, "방문처가 저장되었습니다.", Toast.LENGTH_SHORT).show();
+                } else {
+                    placeDAO.updatePlace(selectedPlace.getPlacePk(), name, address, isStarred, category, memo, selectedPlace.getLastVisitDate());
+                    Toast.makeText(PlaceAddActivity.this, "방문처가 수정되었습니다.", Toast.LENGTH_SHORT).show();
+                }
                 finish();
+
             }
         });
     }
@@ -106,7 +128,13 @@ public class PlaceAddActivity extends AppCompatActivity {
         if (!name.isEmpty() && !category.isEmpty() && !address.isEmpty()) {
             // Change button color to red
             saveButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.deepgreen));
-            saveButton.setText("저장하기");
+            if (selectedPlace != null) {
+                saveButton.setText("수정하기");
+
+            } else {
+                saveButton.setText("저장하기");
+
+            }
             saveButton.setEnabled(true);
         } else {
             saveButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.grey));
