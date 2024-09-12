@@ -45,11 +45,6 @@ public class PlaceListActivity extends AppCompatActivity {
 
         from = getIntent().getStringExtra(IntentTag.PLACE_LIST);
 
-        //FAB
-        binding.placeFAB.setOnClickListener(v->{
-            Intent intent = new Intent(PlaceListActivity.this, PlaceAddActivity.class);
-            startActivity(intent);
-        });
 
         // DAO와 리스트 초기화
         placeDAO = new PlaceDAO(this);
@@ -61,6 +56,26 @@ public class PlaceListActivity extends AppCompatActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
 
+        initView();
+
+
+        // 초기 데이터 불러오기
+        loadPlaces();
+    }
+
+    private void initView() {
+
+        if (from.equals(PlaceType.START)) {
+            binding.titleText.setText("출발지 입력");
+        } else if (from.equals(PlaceType.END)) {
+            binding.titleText.setText("도착지 입력");
+        }
+
+        //FAB
+        binding.placeFAB.setOnClickListener(v -> {
+            Intent intent = new Intent(PlaceListActivity.this, PlaceAddActivity.class);
+            startActivity(intent);
+        });
 
         // 검색 EditText 설정
         searchEditText = findViewById(R.id.searchEditText);
@@ -80,12 +95,6 @@ public class PlaceListActivity extends AppCompatActivity {
                 // Do nothing
             }
         });
-
-
-
-
-        // 초기 데이터 불러오기
-        loadPlaces();
     }
 
     @Override
@@ -114,7 +123,7 @@ public class PlaceListActivity extends AppCompatActivity {
                 placeAdapter = new PlaceAdapter(filteredPlaceList, position -> {
                     Place selectedPlace = filteredPlaceList.get(position);
 
-                    if (from.equals(PlaceType.START)||from.equals(PlaceType.END)) {
+                    if (from.equals(PlaceType.START) || from.equals(PlaceType.END)) {
                         // 선택한 Place 객체를 이전 Activity로 전달하고 Activity 종료
                         Intent resultIntent = new Intent();
                         resultIntent.putExtra(IntentTag.RECORD_PLACE, selectedPlace);  // Place 객체 전달
@@ -133,7 +142,6 @@ public class PlaceListActivity extends AppCompatActivity {
                 placeAdapter.notifyDataSetChanged();  // 어댑터에 데이터 변경 알림
             }
         }
-
 
 
     }
