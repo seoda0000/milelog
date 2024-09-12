@@ -111,6 +111,7 @@
 
 
                 <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/placeStartTag"
                     style="@style/TagAppCompatButton"
                     android:layout_width="40dp"
                     android:backgroundTint="@color/orange"
@@ -164,6 +165,7 @@
                 style="@style/LinearEditTextContainer">
 
                 <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/placeEndTag"
                     style="@style/TagAppCompatButton"
                     android:layout_width="40dp"
                     android:backgroundTint="@color/orange"

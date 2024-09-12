@@ -9,6 +9,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.medistep.milelog.data.pref.CarPref;
 import com.medistep.milelog.databinding.ActivityRecordBinding;
@@ -93,7 +94,6 @@ public class RecordActivity extends AppCompatActivity {
             intent.putExtra(IntentTag.PLACE_LIST, PlaceType.END);
             startActivity(intent);
         });
-
     }
 
     @Override
@@ -126,13 +126,24 @@ public class RecordActivity extends AppCompatActivity {
                 log.setCategory(placeEnd.getCategory());
             }
         }
+    
+        if (placeStart == null) {
+            binding.button.setText("출발지를 입력해주세요");
+        } else if (placeEnd == null) {
+            binding.button.setText("도착지를 입력해주세요");
+        } else if (!isEnd) {
+            binding.button.setText("운행 시작하기");
+            binding.button.setEnabled(true);
+            binding.button.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.orange));
+        } else {
+            binding.helloText1.setText("고생하셨습니다!");
+            binding.helloText2.setText("이제 운행을 기록해봐요🥳");
+            binding.placeStartTag.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.deepgreen));
+            binding.placeEndTag.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.deepgreen));
+            binding.button.setText("기록 완료");
+            binding.button.setEnabled(true);
+            binding.button.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.deepgreen));
+        }
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        android.util.Log.d(TAG, "onResume: ");
-        Intent intent = getIntent();
-
-    }
 }
