@@ -9,11 +9,15 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.medistep.milelog.data.pref.CarPref;
 import com.medistep.milelog.databinding.ActivityRecordBinding;
+import com.medistep.milelog.model.Car;
 import com.medistep.milelog.model.Log;
 import com.medistep.milelog.model.Place;
 import com.medistep.milelog.util.IntentTag;
 import com.medistep.milelog.util.PlaceType;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
@@ -21,8 +25,11 @@ import java.util.Locale;
 public class RecordActivity extends AppCompatActivity {
     private static final String TAG = "RecordActivity";
     Log log;
+    Car car;
     ActivityRecordBinding binding;
-    private ActivityResultLauncher<Intent> placeListLauncher;
+    Place placeStart;
+    Place placeEnd;
+    boolean isEnd;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,42 +39,10 @@ public class RecordActivity extends AppCompatActivity {
         setContentView(view);
 
         log = new Log();
+        CarPref carPref = new CarPref(this);
+        car = carPref.loadCar();
 
         initView();
-
-        // ActivityResultLauncher 초기화
-        placeListLauncher = registerForActivityResult(
-                new ActivityResultContracts.StartActivityForResult(),
-                result -> {
-                    if (result.getResultCode() == Activity.RESULT_OK) {
-                        Intent data = result.getData();
-                        if (data != null) {
-                            String type = data.getStringExtra(IntentTag.RECORD_PLACE_TYPE);
-                            Place selectedPlace = (Place) data.getSerializableExtra(IntentTag.RECORD_PLACE);
-                            if (selectedPlace != null) {
-                                if (type.equals(PlaceType.START)) {
-                                    binding.placeStartText.setText(selectedPlace.getName());
-                                    binding.placeStartAddress.setText(selectedPlace.getAddress());
-                                    binding.placeStartAddress.setVisibility(View.VISIBLE);
-                                    log.setPlaceStart(selectedPlace.getPlacePk());
-                                } else {
-                                    binding.placeEndText.setText(selectedPlace.getName());
-                                    binding.placeEndAddress.setText(selectedPlace.getAddress());
-                                    binding.placeEndAddress.setVisibility(View.VISIBLE);
-                                    binding.categoryText.setText(selectedPlace.getCategory());
-                                    log.setPlaceEnd(selectedPlace.getPlacePk());
-                                    log.setCategory(selectedPlace.getCategory());
-                                }
-
-                            }
-                        }
-                    }
-                }
-        );
-
-
-
-
 
 
     }
@@ -77,13 +52,8 @@ public class RecordActivity extends AppCompatActivity {
         // 오늘 날짜 가져오기
         LocalDateTime now = LocalDateTime.now();
 
-        // 날짜 포맷 설정 (0000년 0월 0일)
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy년 M월 d일");
-
-        // 시각 포맷 설정 (오전/오후 00시 00분)
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("a hh시 mm분", Locale.getDefault());
-
-        // 날짜와 시각을 ISO 8601 형식으로 저장 (yyyy-MM-dd'T'HH:mm:ss)
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
 
         // 오늘 날짜를 원하는 형식으로 포맷팅
@@ -98,44 +68,71 @@ public class RecordActivity extends AppCompatActivity {
         // 로그 객체에 ISO 8601 형식으로 날짜-시간 설정
         log.setDate(formattedDateTime);
 
-        binding.placeStartBtn.setOnClickListener(v-> {
+        binding.distanceStartText.setText(String.valueOf(car.getTotalMileage()) + "km");
+
+        binding.placeStartBtn.setOnClickListener(v -> {
             Intent intent = new Intent(RecordActivity.this, PlaceListActivity.class);
             intent.putExtra(IntentTag.PLACE_LIST, PlaceType.START);
-            placeListLauncher.launch(intent);
+            startActivity(intent);
         });
 
-        binding.placeEndBtn.setOnClickListener(v-> {
+        binding.placeEndBtn.setOnClickListener(v -> {
             Intent intent = new Intent(RecordActivity.this, PlaceListActivity.class);
             intent.putExtra(IntentTag.PLACE_LIST, PlaceType.END);
-            placeListLauncher.launch(intent);
+            startActivity(intent);
         });
 
-        binding.placeStartText.setOnClickListener(v-> {
+        binding.placeStartText.setOnClickListener(v -> {
             Intent intent = new Intent(RecordActivity.this, PlaceListActivity.class);
             intent.putExtra(IntentTag.PLACE_LIST, PlaceType.START);
-            placeListLauncher.launch(intent);
+            startActivity(intent);
         });
 
-        binding.placeEndText.setOnClickListener(v-> {
+        binding.placeEndText.setOnClickListener(v -> {
             Intent intent = new Intent(RecordActivity.this, PlaceListActivity.class);
             intent.putExtra(IntentTag.PLACE_LIST, PlaceType.END);
-            placeListLauncher.launch(intent);
+            startActivity(intent);
         });
 
     }
 
     @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);  // 새로운 Intent 설정
+        android.util.Log.d(TAG, "onResume: " + intent);
+        String type = intent.getStringExtra(IntentTag.RECORD_PLACE_TYPE);
+        android.util.Log.d(TAG, "type: " + type);
+        if (intent != null && type != null) {
+            if (type.equals(PlaceType.START)) {
+                placeStart = (Place) intent.getSerializableExtra(IntentTag.RECORD_PLACE);
 
-        if (requestCode == 1 && resultCode == RESULT_OK && data != null) {
-            Place selectedPlace = (Place) data.getSerializableExtra("selectedPlace");
-            if (selectedPlace != null) {
-                // 선택한 Place 객체를 처리
-                // 예: 텍스트뷰에 Place 이름을 표시하거나 다른 동작 수행
-                android.util.Log.d(TAG, "onActivityResult: "+selectedPlace.getName());
+                binding.placeStartText.setText(placeStart.getName());
+                binding.placeStartAddress.setText(placeStart.getAddress());
+                binding.placeStartAddress.setVisibility(View.VISIBLE);
+                log.setPlaceStart(placeStart.getPlacePk());
+
+            } else if (type.equals(PlaceType.END)) {
+                placeEnd = (Place) intent.getSerializableExtra(IntentTag.RECORD_PLACE);
+                isEnd = intent.getBooleanExtra(IntentTag.RECORD_IS_END, false);
+                String distanceEnd = intent.getStringExtra(IntentTag.RECORD_DISTANCE);
+                binding.distanceEndText.setText(distanceEnd + "km");
+
+                binding.placeEndText.setText(placeEnd.getName());
+                binding.placeEndAddress.setText(placeEnd.getAddress());
+                binding.placeEndAddress.setVisibility(View.VISIBLE);
+                binding.categoryText.setText(placeEnd.getCategory());
+                log.setPlaceEnd(placeEnd.getPlacePk());
+                log.setCategory(placeEnd.getCategory());
             }
         }
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        android.util.Log.d(TAG, "onResume: ");
+        Intent intent = getIntent();
+
+    }
 }

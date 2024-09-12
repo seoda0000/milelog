@@ -3,6 +3,7 @@ package com.medistep.milelog;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 
 import androidx.activity.EdgeToEdge;
@@ -19,8 +20,11 @@ import com.medistep.milelog.databinding.ActivityRecordEndBinding;
 import com.medistep.milelog.model.Car;
 import com.medistep.milelog.model.Place;
 import com.medistep.milelog.util.IntentTag;
+import com.medistep.milelog.util.PlaceType;
 
 public class RecordEndActivity extends AppCompatActivity {
+
+    private static final String TAG = "RecordEndActivity";
 
     ActivityRecordEndBinding binding;
     Place selectedPlace;
@@ -83,6 +87,17 @@ public class RecordEndActivity extends AppCompatActivity {
             beforeButton.setBackground(ContextCompat.getDrawable(this, R.drawable.round_rectangle_background));
             afterButton.setBackground(ContextCompat.getDrawable(this, R.drawable.round_rectangle_deepgreen));
             binding.button.setBackgroundColor(ContextCompat.getColor(this, R.color.deepgreen));
+        });
+
+        binding.button.setOnClickListener(v->{ // RecordActivity로 이동
+            Intent intent = new Intent(RecordEndActivity.this, RecordActivity.class);
+            intent.putExtra(IntentTag.RECORD_PLACE, selectedPlace);
+            intent.putExtra(IntentTag.RECORD_PLACE_TYPE, PlaceType.END);
+            intent.putExtra(IntentTag.RECORD_DISTANCE, binding.editTextNumber.getText().toString());
+            intent.putExtra(IntentTag.RECORD_IS_END, isEnd);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+            finish();
         });
     }
 }
