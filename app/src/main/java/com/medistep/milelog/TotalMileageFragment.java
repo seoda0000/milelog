@@ -15,17 +15,17 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.medistep.milelog.data.pref.CarPref;
 import com.medistep.milelog.model.Car;
 
-public class DistanceBottomSheetFragment extends BottomSheetDialogFragment  {
+public class TotalMileageFragment extends BottomSheetDialogFragment  {
 
     private OnMileageUpdatedListener listener;  // Listener 인터페이스
 
-    public DistanceBottomSheetFragment() {
+    public TotalMileageFragment() {
     }// Listener 인터페이스 정의
     public interface OnMileageUpdatedListener {
         void onMileageUpdated(int newMileage);
     }
-    public static DistanceBottomSheetFragment newInstance(String param1, String param2) {
-        DistanceBottomSheetFragment fragment = new DistanceBottomSheetFragment();
+    public static TotalMileageFragment newInstance(String param1, String param2) {
+        TotalMileageFragment fragment = new TotalMileageFragment();
         Bundle args = new Bundle();
         fragment.setArguments(args);
         return fragment;
@@ -53,7 +53,7 @@ public class DistanceBottomSheetFragment extends BottomSheetDialogFragment  {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        View view = inflater.inflate(R.layout.fragment_distance_bottom_sheet, container, false);
+        View view = inflater.inflate(R.layout.fragment_total_mileage, container, false);
 
         // CarPref 인스턴스를 생성하고 Car 객체 로드
         CarPref carPref = new CarPref(getContext());

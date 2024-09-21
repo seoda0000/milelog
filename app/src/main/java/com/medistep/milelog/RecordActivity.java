@@ -23,7 +23,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-public class RecordActivity extends AppCompatActivity {
+public class RecordActivity extends AppCompatActivity implements StartMileageFragment.OnMileageUpdatedListener {
     private static final String TAG = "RecordActivity";
     private MileLogDAO mileLogDAO;
     private MileLog mileLog;
@@ -65,6 +65,7 @@ public class RecordActivity extends AppCompatActivity {
             setCurrentTime(LocalDateTime.now());
             binding.distanceStartText.setText(String.valueOf(car.getTotalMileage()) + "km");
             mileLog.setMileStart(car.getTotalMileage());
+            mileLog.setMileEnd(car.getTotalMileage());
 
         } else {
 
@@ -93,6 +94,16 @@ public class RecordActivity extends AppCompatActivity {
 
 
         }
+
+        binding.editDistanceStart.setOnClickListener(v->{
+            StartMileageFragment bottomSheet = StartMileageFragment.newInstance(mileLog.getMileStart(), true);
+            bottomSheet.show(getSupportFragmentManager(), bottomSheet.getTag());
+        });
+
+        binding.editDistanceEnd.setOnClickListener(v->{
+            StartMileageFragment bottomSheet = StartMileageFragment.newInstance(mileLog.getMileEnd(), false);
+            bottomSheet.show(getSupportFragmentManager(), bottomSheet.getTag());
+        });
 
 
         binding.placeStartBtn.setOnClickListener(v -> {
@@ -179,7 +190,12 @@ public class RecordActivity extends AppCompatActivity {
         } else if (!isEnd) { // 종료 전
             binding.button.setText("운행 시작하기");
             binding.button.setEnabled(true);
+            binding.placeStartTag.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.orange));
+            binding.placeEndTag.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.orange));
             binding.button.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.orange));
+            mileLog.setMileEnd(null);
+            binding.distanceEndText.setText("나중에 입력");
+
 
             binding.button.setOnClickListener(v -> {
                 mileLogPref.saveLog(mileLog);
@@ -187,8 +203,12 @@ public class RecordActivity extends AppCompatActivity {
                 finish();
             });
 
-        } else { // 종료
+        }
+
+        if (mileLog.getPlaceStart() != null && mileLog.getPlaceEnd() != null && mileLog.getMileStart() != null && mileLog.getMileEnd()!=null) {
             completed();
+        } else {
+
         }
 
 
@@ -205,8 +225,11 @@ public class RecordActivity extends AppCompatActivity {
 
         binding.button.setOnClickListener(v -> {
 
-            car.setTotalMileage(mileLog.getMileEnd());
-            carPref.saveCar(car);
+            if (car.getTotalMileage() < mileLog.getMileEnd()) {
+                car.setTotalMileage(mileLog.getMileEnd());
+                carPref.saveCar(car);
+            }
+
             mileLogDAO.insertLog(mileLog);
             mileLogPref.clearLogData();
             Toast.makeText(RecordActivity.this, "운행이 기록되었습니다.", Toast.LENGTH_SHORT).show();
@@ -214,4 +237,19 @@ public class RecordActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    public void onMileageUpdated(int newMileage, boolean isStart) {
+        if (isStart) {
+            binding.distanceStartText.setText(newMileage+"km");
+            mileLog.setMileStart(newMileage);
+        } else {
+            binding.distanceEndText.setText(newMileage+"km");
+            mileLog.setMileEnd(newMileage);
+        }
+
+        if (mileLog.getPlaceStart() != null && mileLog.getPlaceEnd() != null && mileLog.getMileStart() != null && mileLog.getMileEnd()!=null) {
+            completed();
+        }
+
+    }
 }

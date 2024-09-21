@@ -1,7 +1,5 @@
 package com.medistep.milelog;
 
-import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -17,7 +15,7 @@ import com.medistep.milelog.model.Car;
 import com.medistep.milelog.model.Driver;
 import com.medistep.milelog.model.MileLog;
 
-public class MainActivity extends AppCompatActivity implements DistanceBottomSheetFragment.OnMileageUpdatedListener {
+public class MainActivity extends AppCompatActivity implements TotalMileageFragment.OnMileageUpdatedListener {
 
     private ActivityMainBinding binding;
     private CarPref carPref;
@@ -45,7 +43,7 @@ public class MainActivity extends AppCompatActivity implements DistanceBottomShe
 
     private void initView() {
         binding.distanceUpdateBtn.setOnClickListener(v -> {
-            DistanceBottomSheetFragment bottomSheet = new DistanceBottomSheetFragment();
+            TotalMileageFragment bottomSheet = new TotalMileageFragment();
             bottomSheet.show(getSupportFragmentManager(), "MyBottomSheetDialogFragment");
         });
 
