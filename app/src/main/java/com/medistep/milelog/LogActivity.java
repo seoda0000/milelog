@@ -113,13 +113,23 @@ public class LogActivity extends AppCompatActivity {
 
         // 첫 번째 행 (헤더 생성)
         Row headerRow = sheet.createRow(0);
-        headerRow.createCell(0).setCellValue("Log ID");
-        headerRow.createCell(1).setCellValue("Mile Start");
-        headerRow.createCell(2).setCellValue("Mile End");
-        headerRow.createCell(3).setCellValue("Place Start");
-        headerRow.createCell(4).setCellValue("Place End");
-        headerRow.createCell(5).setCellValue("Date");
-        headerRow.createCell(6).setCellValue("Category");
+        headerRow.createCell(0).setCellValue("년도");
+        headerRow.createCell(1).setCellValue("월");
+        headerRow.createCell(2).setCellValue("일");
+        headerRow.createCell(3).setCellValue("부서");
+        headerRow.createCell(4).setCellValue("성명");
+        headerRow.createCell(5).setCellValue("구분");
+        headerRow.createCell(6).setCellValue("분류(출)");
+        headerRow.createCell(7).setCellValue("출발지명");
+        headerRow.createCell(8).setCellValue("주소");
+        headerRow.createCell(9).setCellValue("분류(도)");
+        headerRow.createCell(10).setCellValue("도착지명");
+        headerRow.createCell(11).setCellValue("주소");
+        headerRow.createCell(12).setCellValue("주행km");
+        headerRow.createCell(13).setCellValue("비고");
+        headerRow.createCell(14).setCellValue("from");
+        headerRow.createCell(15).setCellValue("through");
+        headerRow.createCell(16).setCellValue("to");
 
         // 로그 데이터 작성
         int rowNum = 1;
