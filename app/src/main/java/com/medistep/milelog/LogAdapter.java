@@ -6,16 +6,16 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import com.medistep.milelog.R;
-import com.medistep.milelog.model.Log;
+
+import com.medistep.milelog.model.MileLog;
 import java.util.List;
 
 public class LogAdapter extends RecyclerView.Adapter<LogAdapter.LogViewHolder> {
 
-    private List<Log> logList;
+    private List<MileLog> mileLogList;
 
-    public LogAdapter(List<Log> logList) {
-        this.logList = logList;
+    public LogAdapter(List<MileLog> mileLogList) {
+        this.mileLogList = mileLogList;
     }
 
     @NonNull
@@ -28,17 +28,17 @@ public class LogAdapter extends RecyclerView.Adapter<LogAdapter.LogViewHolder> {
 
     @Override
     public void onBindViewHolder(@NonNull LogViewHolder holder, int position) {
-        Log log = logList.get(position);
-        holder.bind(log);
+        MileLog mileLog = mileLogList.get(position);
+        holder.bind(mileLog);
     }
 
     @Override
     public int getItemCount() {
-        return logList.size();
+        return mileLogList.size();
     }
 
-    public void updateLogs(List<Log> newLogList) {
-        this.logList = newLogList;
+    public void updateLogs(List<MileLog> newMileLogList) {
+        this.mileLogList = newMileLogList;
         notifyDataSetChanged();
     }
 
@@ -61,13 +61,13 @@ public class LogAdapter extends RecyclerView.Adapter<LogAdapter.LogViewHolder> {
             categoryTextView = itemView.findViewById(R.id.categoryTextView);
         }
 
-        public void bind(Log log) {
-            mileStartTextView.setText("Mile Start: " + log.getMileStart());
-            mileEndTextView.setText("Mile End: " + log.getMileEnd());
-            placeStartTextView.setText("Place Start: " + log.getPlaceStart());
-            placeEndTextView.setText("Place End: " + log.getPlaceEnd());
-            dateTextView.setText("Date: " + log.getDate());
-            categoryTextView.setText("Category: " + log.getCategory());
+        public void bind(MileLog mileLog) {
+            mileStartTextView.setText("Mile Start: " + mileLog.getMileStart());
+            mileEndTextView.setText("Mile End: " + mileLog.getMileEnd());
+            placeStartTextView.setText("Place Start: " + mileLog.getPlaceStart());
+            placeEndTextView.setText("Place End: " + mileLog.getPlaceEnd());
+            dateTextView.setText("Date: " + mileLog.getDate());
+            categoryTextView.setText("Category: " + mileLog.getCategory());
         }
     }
 }

@@ -1,6 +1,6 @@
 package com.medistep.milelog.model;
 
-public class Log {
+public class MileLog {
     private Integer logPk;
     private Integer mileStart;
     private Integer mileEnd;
@@ -10,9 +10,9 @@ public class Log {
     private String category;
 
     // 생성자
-    public Log() {
+    public MileLog() {
     }
-    public Log(Integer logPk, Integer mileStart, Integer mileEnd, Integer placeStart, Integer placeEnd, String date, String category) {
+    public MileLog(Integer logPk, Integer mileStart, Integer mileEnd, Integer placeStart, Integer placeEnd, String date, String category) {
         this.logPk = logPk;
         this.mileStart = mileStart;
         this.mileEnd = mileEnd;

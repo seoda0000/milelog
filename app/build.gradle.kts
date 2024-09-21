@@ -48,5 +48,8 @@ dependencies {
 
     implementation("com.airbnb.android:lottie:6.0.0")
     implementation("androidx.sqlite:sqlite:2.2.0")
+
+    implementation("org.apache.poi:poi:5.2.3")
+    implementation("org.apache.poi:poi-ooxml:5.2.3")
 }
 

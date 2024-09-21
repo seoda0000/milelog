@@ -6,37 +6,37 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
 import com.medistep.milelog.data.db.DatabaseHelper;
-import com.medistep.milelog.model.Log;
+import com.medistep.milelog.model.MileLog;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class LogDAO {
+public class MileLogDAO {
 
     private SQLiteDatabase db;
 
     // 생성자: 데이터베이스를 초기화합니다.
-    public LogDAO(Context context) {
+    public MileLogDAO(Context context) {
         DatabaseHelper dbHelper = new DatabaseHelper(context);
         this.db = dbHelper.getWritableDatabase();
     }
 
     // 로그 삽입
-    public long insertLog(Log log) {
+    public long insertLog(MileLog mileLog) {
         ContentValues values = new ContentValues();
-        values.put("mile_start", log.getMileStart());
-        values.put("mile_end", log.getMileEnd());
-        values.put("place_start", log.getPlaceStart());
-        values.put("place_end", log.getPlaceEnd());
-        values.put("date", log.getDate());
-        values.put("category", log.getCategory());
+        values.put("mile_start", mileLog.getMileStart());
+        values.put("mile_end", mileLog.getMileEnd());
+        values.put("place_start", mileLog.getPlaceStart());
+        values.put("place_end", mileLog.getPlaceEnd());
+        values.put("date", mileLog.getDate());
+        values.put("category", mileLog.getCategory());
 
         return db.insert("log", null, values);  // 로그 삽입
     }
 
     // 모든 로그 가져오기
-    public List<Log> getAllLogs() {
-        List<Log> logs = new ArrayList<>();
+    public List<MileLog> getAllLogs() {
+        List<MileLog> mileLogs = new ArrayList<>();
         Cursor cursor = db.query("log", null, null, null, null, null, "date DESC");
 
         if (cursor.moveToFirst()) {
@@ -49,15 +49,15 @@ public class LogDAO {
                 String date = cursor.getString(cursor.getColumnIndexOrThrow("date"));
                 String category = cursor.getString(cursor.getColumnIndexOrThrow("category"));  // category 읽기
 
-                logs.add(new Log(logPk, mileStart, mileEnd, placeStart, placeEnd, date, category));
+                mileLogs.add(new MileLog(logPk, mileStart, mileEnd, placeStart, placeEnd, date, category));
             } while (cursor.moveToNext());
         }
         cursor.close();
-        return logs;
+        return mileLogs;
     }
 
     // 특정 로그 가져오기
-    public Log getLog(Integer logPk) {
+    public MileLog getLog(Integer logPk) {
         Cursor cursor = db.query("log", null, "log_pk = ?", new String[]{String.valueOf(logPk)}, null, null, null);
 
         if (cursor != null && cursor.moveToFirst()) {
@@ -69,7 +69,7 @@ public class LogDAO {
             String category = cursor.getString(cursor.getColumnIndexOrThrow("category"));
 
             cursor.close();
-            return new Log(logPk, mileStart, mileEnd, placeStart, placeEnd, date, category);
+            return new MileLog(logPk, mileStart, mileEnd, placeStart, placeEnd, date, category);
         }
 
         if (cursor != null) {
@@ -79,16 +79,16 @@ public class LogDAO {
     }
 
     // 로그 업데이트
-    public int updateLog(Log log) {
+    public int updateLog(MileLog mileLog) {
         ContentValues values = new ContentValues();
-        values.put("mile_start", log.getMileStart());
-        values.put("mile_end", log.getMileEnd());
-        values.put("place_start", log.getPlaceStart());
-        values.put("place_end", log.getPlaceEnd());
-        values.put("date", log.getDate());
-        values.put("category", log.getCategory());  // memo 필드 업데이트
+        values.put("mile_start", mileLog.getMileStart());
+        values.put("mile_end", mileLog.getMileEnd());
+        values.put("place_start", mileLog.getPlaceStart());
+        values.put("place_end", mileLog.getPlaceEnd());
+        values.put("date", mileLog.getDate());
+        values.put("category", mileLog.getCategory());  // memo 필드 업데이트
 
-        return db.update("log", values, "log_pk = ?", new String[]{String.valueOf(log.getLogPk())});
+        return db.update("log", values, "log_pk = ?", new String[]{String.valueOf(mileLog.getLogPk())});
     }
 
     // 로그 삭제

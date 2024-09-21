@@ -10,7 +10,7 @@ build/
 local.properties
 
 # Log/OS Files
-*.log
+*.mileLog
 
 # Android Studio generated files and folders
 captures/
@@ -63,7 +63,7 @@ gen-external-apklibs
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# virtual machine crash mileLogs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
 
@@ -78,7 +78,7 @@ replay_pid*
 
 # Package Files #
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# virtual machine crash mileLogs, see http://www.java.com/en/download/help/error_hotspot.xml
 
 ### Gradle ###
 .gradle
@@ -197,7 +197,7 @@ obj/
 
 # Package Files #
 
-# virtual machine crash logs (Reference: http://www.java.com/en/download/help/error_hotspot.xml)
+# virtual machine crash mileLogs (Reference: http://www.java.com/en/download/help/error_hotspot.xml)
 
 ## Plugin-specific files:
 

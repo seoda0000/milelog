@@ -1,43 +1,37 @@
 package com.medistep.milelog;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-import com.medistep.milelog.data.dao.LogDAO;
-import com.medistep.milelog.data.dao.PlaceDAO;
+import com.medistep.milelog.data.dao.MileLogDAO;
 import com.medistep.milelog.data.pref.CarPref;
-import com.medistep.milelog.data.pref.LogPref;
+import com.medistep.milelog.data.pref.MileLogPref;
 import com.medistep.milelog.databinding.ActivityRecordBinding;
 import com.medistep.milelog.model.Car;
-import com.medistep.milelog.model.Log;
+import com.medistep.milelog.model.MileLog;
 import com.medistep.milelog.model.Place;
 import com.medistep.milelog.util.IntentTag;
 import com.medistep.milelog.util.PlaceType;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 public class RecordActivity extends AppCompatActivity {
     private static final String TAG = "RecordActivity";
-    LogDAO logDAO;
-    Log log;
+    MileLogDAO mileLogDAO;
+    MileLog mileLog;
     Car car;
     ActivityRecordBinding binding;
     Place placeStart;
     Place placeEnd;
     boolean isEnd;
-    LogPref logPref;
+    MileLogPref mileLogPref;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,9 +40,9 @@ public class RecordActivity extends AppCompatActivity {
         View view = binding.getRoot();
         setContentView(view);
 
-        logPref = new LogPref(this);
-        logDAO = new LogDAO(this);
-        log = new Log();
+        mileLogPref = new MileLogPref(this);
+        mileLogDAO = new MileLogDAO(this);
+        mileLog = new MileLog();
         CarPref carPref = new CarPref(this);
         car = carPref.loadCar();
 
@@ -63,7 +57,7 @@ public class RecordActivity extends AppCompatActivity {
         setCurrentTime();
 
         binding.distanceStartText.setText(String.valueOf(car.getTotalMileage()) + "km");
-        log.setMileStart(car.getTotalMileage());
+        mileLog.setMileStart(car.getTotalMileage());
 
         binding.placeStartBtn.setOnClickListener(v -> {
             Intent intent = new Intent(RecordActivity.this, PlaceListActivity.class);
@@ -109,7 +103,7 @@ public class RecordActivity extends AppCompatActivity {
         binding.timeText.setText(formattedTime);
 
         // 로그 객체에 ISO 8601 형식으로 날짜-시간 설정
-        log.setDate(formattedDateTime);
+        mileLog.setDate(formattedDateTime);
     }
 
     @Override
@@ -128,7 +122,7 @@ public class RecordActivity extends AppCompatActivity {
                 binding.placeStartText.setText(placeStart.getName());
                 binding.placeStartAddress.setText(placeStart.getAddress());
                 binding.placeStartAddress.setVisibility(View.VISIBLE);
-                log.setPlaceStart(placeStart.getPlacePk());
+                mileLog.setPlaceStart(placeStart.getPlacePk());
 
             } else if (type.equals(PlaceType.END)) {
                 placeEnd = (Place) intent.getSerializableExtra(IntentTag.RECORD_PLACE);
@@ -141,9 +135,9 @@ public class RecordActivity extends AppCompatActivity {
                 binding.placeEndAddress.setVisibility(View.VISIBLE);
                 binding.categoryText.setText(placeEnd.getCategory());
 
-                log.setMileEnd(Integer.valueOf(distanceEnd));
-                log.setPlaceEnd(placeEnd.getPlacePk());
-                log.setCategory(placeEnd.getCategory());
+                mileLog.setMileEnd(Integer.valueOf(distanceEnd));
+                mileLog.setPlaceEnd(placeEnd.getPlacePk());
+                mileLog.setCategory(placeEnd.getCategory());
             }
         }
     
@@ -157,7 +151,7 @@ public class RecordActivity extends AppCompatActivity {
             binding.button.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.orange));
 
             binding.button.setOnClickListener(v->{
-                logPref.saveLog(log);
+                mileLogPref.saveLog(mileLog);
                 Toast.makeText(RecordActivity.this, "운행이 시작되었습니다.", Toast.LENGTH_SHORT).show();
                 finish();
             });
@@ -172,8 +166,8 @@ public class RecordActivity extends AppCompatActivity {
             binding.button.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.deepgreen));
 
             binding.button.setOnClickListener(v->{
-                logDAO.insertLog(log);
-                logPref.clearLogData();
+                mileLogDAO.insertLog(mileLog);
+                mileLogPref.clearLogData();
                 Toast.makeText(RecordActivity.this, "운행이 기록되었습니다.", Toast.LENGTH_SHORT).show();
                 finish();
             });
