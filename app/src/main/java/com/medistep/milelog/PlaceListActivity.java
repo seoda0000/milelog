@@ -55,7 +55,7 @@ public class PlaceListActivity extends AppCompatActivity {
         filteredPlaceList = new ArrayList<>();
 
         // RecyclerView 설정
-        recyclerView = findViewById(R.id.recyclerView);
+        recyclerView = findViewById(R.id.placeRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
 
