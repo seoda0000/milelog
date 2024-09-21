@@ -98,6 +98,7 @@ public class CarActivity extends AppCompatActivity {
             car.setNumber(numberText.getText().toString());
             car.setLegalEntity(legalEntity);
             car.setTotalMileage(Integer.valueOf(mileageText.getText().toString()));
+            car.setInitialMileage(Integer.valueOf(mileageText.getText().toString()));
             carPref.saveCar(car);
 
 

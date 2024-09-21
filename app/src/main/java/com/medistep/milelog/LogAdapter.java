@@ -64,8 +64,8 @@ public class LogAdapter extends RecyclerView.Adapter<LogAdapter.LogViewHolder> {
         public void bind(MileLog mileLog) {
             mileStartTextView.setText("Mile Start: " + mileLog.getMileStart());
             mileEndTextView.setText("Mile End: " + mileLog.getMileEnd());
-            placeStartTextView.setText("Place Start: " + mileLog.getPlaceStart());
-            placeEndTextView.setText("Place End: " + mileLog.getPlaceEnd());
+            placeStartTextView.setText("Place Start: " + mileLog.getPlaceStart().getName());
+            placeEndTextView.setText("Place End: " + mileLog.getPlaceEnd().getName());
             dateTextView.setText("Date: " + mileLog.getDate());
             categoryTextView.setText("Category: " + mileLog.getCategory());
         }

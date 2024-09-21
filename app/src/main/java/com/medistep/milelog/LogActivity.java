@@ -14,8 +14,10 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.medistep.milelog.data.dao.MileLogDAO;
+import com.medistep.milelog.data.pref.CarPref;
 import com.medistep.milelog.data.pref.DriverPref;
 import com.medistep.milelog.databinding.ActivityLogBinding;
+import com.medistep.milelog.model.Car;
 import com.medistep.milelog.model.MileLog;
 import com.medistep.milelog.model.Driver;
 
@@ -49,6 +51,8 @@ public class LogActivity extends AppCompatActivity {
     private Date startDate, endDate;
     private DriverPref driverPref;
     private Driver driver;
+    private CarPref carPref;
+    private Car car;
 
     // 로그의 날짜 형식
     private SimpleDateFormat logDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault());
@@ -64,6 +68,8 @@ public class LogActivity extends AppCompatActivity {
 
         driverPref = new DriverPref(this);
         driver = driverPref.loadDriver();
+        carPref = new CarPref(this);
+        car = carPref.loadCar();
 
         // DAO 초기화 및 로그 데이터 로드
         mileLogDAO = new MileLogDAO(this);
@@ -118,9 +124,31 @@ public class LogActivity extends AppCompatActivity {
         Workbook workbook = new XSSFWorkbook();
         // 시트 생성
         Sheet sheet = workbook.createSheet("Logs");
+        int rowNum = 0;
+
+        // 기본 정보 기입
+        Row numberingRow1 = sheet.createRow(rowNum++);
+        numberingRow1.createCell(0).setCellValue("1. 기본 정보");
+
+        Row headerRow1 = sheet.createRow(rowNum++);
+        headerRow1.createCell(0).setCellValue("①차종");
+        headerRow1.createCell(1).setCellValue("②차량번호");
+        headerRow1.createCell(2).setCellValue("③기초km");
+        headerRow1.createCell(3).setCellValue("④명의구분");
+
+        Row contentRow1 = sheet.createRow(rowNum++);
+        contentRow1.createCell(0).setCellValue(car.getType());
+        contentRow1.createCell(1).setCellValue(car.getNumber());
+        contentRow1.createCell(2).setCellValue(car.getInitialMileage());
+        contentRow1.createCell(3).setCellValue("0.회사");
+
+        sheet.createRow(rowNum++);
+        Row numberingRow2 = sheet.createRow(rowNum++);
+        numberingRow2.createCell(0).setCellValue("2. 차량 운행기록 내역");
+
 
         // 첫 번째 행 (헤더 생성)
-        Row headerRow = sheet.createRow(0);
+        Row headerRow = sheet.createRow(rowNum++);
         headerRow.createCell(0).setCellValue("년도");
         headerRow.createCell(1).setCellValue("월");
         headerRow.createCell(2).setCellValue("일");
@@ -142,36 +170,30 @@ public class LogActivity extends AppCompatActivity {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
         LocalDateTime dateTime;
         // 로그 데이터 작성
-        int rowNum = 1;
+
         for (MileLog log : filteredLogList) {
             Row row = sheet.createRow(rowNum++);
-
 
             // 문자열을 LocalDateTime으로 파싱
             dateTime = LocalDateTime.parse(log.getDate(), formatter);
 
-            // 연도, 월, 일 추출
-            int year = dateTime.getYear();
-            int month = dateTime.getMonthValue();
-            int day = dateTime.getDayOfMonth();
-
-            row.createCell(0).setCellValue(year);
-            row.createCell(0).setCellValue(month);
-            row.createCell(0).setCellValue(day);
-            row.createCell(0).setCellValue("대표");
-            row.createCell(0).setCellValue(driver.getName());
-            row.createCell(0).setCellValue("업무용(왕복)");
-            row.createCell(3).setCellValue(log.getPlaceStart().getCategory());
-            row.createCell(3).setCellValue(log.getPlaceStart().getName());
-            row.createCell(3).setCellValue(log.getPlaceStart().getAddress());
-            row.createCell(3).setCellValue(log.getPlaceEnd().getCategory());
-            row.createCell(3).setCellValue(log.getPlaceEnd().getName());
-            row.createCell(3).setCellValue(log.getPlaceEnd().getAddress());
-            row.createCell(1).setCellValue(log.getMileStart()-log.getMileEnd());
-            row.createCell(1).setCellValue("");
-            row.createCell(4).setCellValue(log.getMileStart());
-            row.createCell(5).setCellValue("");
-            row.createCell(6).setCellValue(log.getMileEnd());
+            row.createCell(0).setCellValue(dateTime.getYear());
+            row.createCell(1).setCellValue(dateTime.getMonthValue());
+            row.createCell(2).setCellValue(dateTime.getDayOfMonth());
+            row.createCell(3).setCellValue("대표");
+            row.createCell(4).setCellValue(driver.getName());
+            row.createCell(5).setCellValue("업무용(왕복)");
+            row.createCell(6).setCellValue(log.getPlaceStart().getCategory());
+            row.createCell(7).setCellValue(log.getPlaceStart().getName());
+            row.createCell(8).setCellValue(log.getPlaceStart().getAddress());
+            row.createCell(9).setCellValue(log.getPlaceEnd().getCategory());
+            row.createCell(10).setCellValue(log.getPlaceEnd().getName());
+            row.createCell(11).setCellValue(log.getPlaceEnd().getAddress());
+            row.createCell(12).setCellValue(log.getMileEnd()-log.getMileStart());
+            row.createCell(13).setCellValue(log.getMemo());
+            row.createCell(14).setCellValue(log.getMileStart());
+            row.createCell(15).setCellValue("");
+            row.createCell(16).setCellValue(log.getMileEnd());
         }
 
         // 임시 디렉토리에서 파일 생성

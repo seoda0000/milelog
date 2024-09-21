@@ -5,12 +5,14 @@ public class Car {
     private String number;
     private String legalEntity;
     private Integer totalMileage;
+    private Integer initialMileage;
 
-    public Car(String type, String number, String legalEntity, Integer totalMileage) {
+    public Car(String type, String number, String legalEntity, Integer totalMileage, Integer initialMileage) {
         this.type = type;
         this.number = number;
         this.legalEntity = legalEntity;
         this.totalMileage = totalMileage;
+        this.initialMileage = initialMileage;
     }
 
     // 게터 및 세터 메서드
@@ -46,6 +48,14 @@ public class Car {
         this.totalMileage = totalMileage;
     }
 
+    public Integer getInitialMileage() {
+        return initialMileage;
+    }
+
+    public void setInitialMileage(Integer initialMileage) {
+        this.initialMileage = initialMileage;
+    }
+
     @Override
     public String toString() {
         return "Car{" +
@@ -53,6 +63,7 @@ public class Car {
                 ", number='" + number + '\'' +
                 ", legalEntity='" + legalEntity + '\'' +
                 ", totalMileage=" + totalMileage +
+                ", initialMileage=" + initialMileage +
                 '}';
     }
 }
