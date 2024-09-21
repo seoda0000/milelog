@@ -17,9 +17,10 @@ import com.medistep.milelog.model.Car;
 import com.medistep.milelog.model.Driver;
 import com.medistep.milelog.model.MileLog;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements DistanceBottomSheetFragment.OnMileageUpdatedListener {
 
     private ActivityMainBinding binding;
+    private CarPref carPref;
     private Driver driver;
     private Car car;
     private MileLog mileLog;
@@ -31,7 +32,7 @@ public class MainActivity extends AppCompatActivity {
         View view = binding.getRoot();
         setContentView(view);
         DriverPref driverPref = new DriverPref(this);
-        CarPref carPref = new CarPref(this);
+        carPref = new CarPref(this);
         MileLogPref mileLogPref = new MileLogPref(this);
 
         driver = driverPref.loadDriver();
@@ -75,7 +76,7 @@ public class MainActivity extends AppCompatActivity {
             binding.mainTextHello.setText("좋은 하루 보내세요, " + driver.getName() + "님 \uD83D\uDC4B");
 
             if (car.getNumber() != null) { // 기존 차량
-                binding.mainDistanceText.setText(String.valueOf(car.getTotalMileage()) + "km");
+                updateDistance();
                 binding.mainBanner.setOnClickListener(v -> {
                     Intent intent = new Intent(MainActivity.this, RecordActivity.class);
                     startActivity(intent);
@@ -121,21 +122,22 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             });
         }
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateDistance();
 
     }
 
-    private void showAlert() {
-        new AlertDialog.Builder(this)
-                .setTitle("Alert")
-                .setMessage("Driver key is not set.")
-                .setPositiveButton("OK", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        dialog.dismiss();
-                    }
-                })
-                .show();
+    @Override
+    public void onMileageUpdated(int newMileage) {
+        updateDistance();
     }
 
+    private void updateDistance() {
+        car = carPref.loadCar();
+        binding.mainDistanceText.setText(car.getTotalMileage() + "km");
+    }
 }

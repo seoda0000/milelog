@@ -18,20 +18,26 @@ import com.medistep.milelog.model.Place;
 import com.medistep.milelog.util.IntentTag;
 import com.medistep.milelog.util.PlaceType;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 public class RecordActivity extends AppCompatActivity {
     private static final String TAG = "RecordActivity";
-    MileLogDAO mileLogDAO;
-    MileLog mileLog;
-    Car car;
-    ActivityRecordBinding binding;
-    Place placeStart;
-    Place placeEnd;
+    private MileLogDAO mileLogDAO;
+    private MileLog mileLog;
+    private Car car;
+    private ActivityRecordBinding binding;
+    private Place placeStart;
+    private Place placeEnd;
     boolean isEnd;
-    MileLogPref mileLogPref;
+    private MileLogPref mileLogPref;
+    private CarPref carPref;
+
+    private DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+    private DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy년 M월 d일");
+    private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("a hh시 mm분", Locale.getDefault());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,8 +48,8 @@ public class RecordActivity extends AppCompatActivity {
 
         mileLogPref = new MileLogPref(this);
         mileLogDAO = new MileLogDAO(this);
-        mileLog = new MileLog();
-        CarPref carPref = new CarPref(this);
+        mileLog = mileLogPref.loadLog();
+        carPref = new CarPref(this);
         car = carPref.loadCar();
 
         initView();
@@ -53,11 +59,41 @@ public class RecordActivity extends AppCompatActivity {
 
     private void initView() {
 
-        // 오늘 날짜 가져오기
-        setCurrentTime();
 
-        binding.distanceStartText.setText(String.valueOf(car.getTotalMileage()) + "km");
-        mileLog.setMileStart(car.getTotalMileage());
+        if (mileLog.getDate() == null) {
+            // 오늘 날짜 가져오기
+            setCurrentTime(LocalDateTime.now());
+            binding.distanceStartText.setText(String.valueOf(car.getTotalMileage()) + "km");
+            mileLog.setMileStart(car.getTotalMileage());
+
+        } else {
+
+            completed();
+
+            setCurrentTime(LocalDateTime.parse(mileLog.getDate(), dateTimeFormatter));
+            binding.distanceStartText.setText(mileLog.getMileStart() + "km");
+
+            placeStart = mileLog.getPlaceStart();
+            binding.placeStartText.setText(placeStart.getName());
+            binding.placeStartAddress.setText(placeStart.getAddress());
+            binding.placeStartAddress.setVisibility(View.VISIBLE);
+
+            if (mileLog.getPlaceEnd() != null) {
+                placeEnd = mileLog.getPlaceEnd();
+                isEnd = true;
+                String distanceEnd = "0";
+                binding.distanceEndText.setText(distanceEnd + "km");
+                binding.placeEndText.setText(placeEnd.getName());
+                binding.placeEndAddress.setText(placeEnd.getAddress());
+                binding.placeEndAddress.setVisibility(View.VISIBLE);
+                binding.categoryText.setText(placeEnd.getCategory());
+
+                mileLog.setMileEnd(Integer.valueOf(distanceEnd));
+            }
+
+
+        }
+
 
         binding.placeStartBtn.setOnClickListener(v -> {
             Intent intent = new Intent(RecordActivity.this, PlaceListActivity.class);
@@ -86,17 +122,13 @@ public class RecordActivity extends AppCompatActivity {
 
     }
 
-    private void setCurrentTime() {
-        LocalDateTime now = LocalDateTime.now();
+    private void setCurrentTime(LocalDateTime localDateTime) {
 
-        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy년 M월 d일");
-        DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("a hh시 mm분", Locale.getDefault());
-        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
 
         // 오늘 날짜를 원하는 형식으로 포맷팅
-        String formattedDate = now.format(dateFormatter);
-        String formattedTime = now.format(timeFormatter);
-        String formattedDateTime = now.format(dateTimeFormatter);
+        String formattedDate = localDateTime.format(dateFormatter);
+        String formattedTime = localDateTime.format(timeFormatter);
+        String formattedDateTime = localDateTime.format(dateTimeFormatter);
 
         // 텍스트뷰에 날짜와 시간 설정
         binding.dateText.setText(formattedDate);
@@ -108,7 +140,6 @@ public class RecordActivity extends AppCompatActivity {
 
     @Override
     protected void onNewIntent(Intent intent) {
-        setCurrentTime();
 
         super.onNewIntent(intent);
         setIntent(intent);  // 새로운 Intent 설정
@@ -140,7 +171,7 @@ public class RecordActivity extends AppCompatActivity {
                 mileLog.setCategory(placeEnd.getCategory());
             }
         }
-    
+
         if (placeStart == null) { // 출발지 미입력
             binding.button.setText("출발지를 입력해주세요");
         } else if (placeEnd == null) { // 도착지 미입력
@@ -150,32 +181,37 @@ public class RecordActivity extends AppCompatActivity {
             binding.button.setEnabled(true);
             binding.button.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.orange));
 
-            binding.button.setOnClickListener(v->{
+            binding.button.setOnClickListener(v -> {
                 mileLogPref.saveLog(mileLog);
                 Toast.makeText(RecordActivity.this, "운행이 시작되었습니다.", Toast.LENGTH_SHORT).show();
                 finish();
             });
 
         } else { // 종료
-            binding.helloText1.setText("고생하셨습니다!");
-            binding.helloText2.setText("이제 운행을 기록해봐요🥳");
-            binding.placeStartTag.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.deepgreen));
-            binding.placeEndTag.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.deepgreen));
-            binding.button.setText("기록 완료");
-            binding.button.setEnabled(true);
-            binding.button.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.deepgreen));
-
-            binding.button.setOnClickListener(v->{
-                mileLogDAO.insertLog(mileLog);
-                mileLogPref.clearLogData();
-                Toast.makeText(RecordActivity.this, "운행이 기록되었습니다.", Toast.LENGTH_SHORT).show();
-                finish();
-            });
-
-
+            completed();
         }
 
 
+    }
+
+    private void completed() {
+        binding.helloText1.setText("고생하셨습니다!");
+        binding.helloText2.setText("이제 운행을 기록해봐요🥳");
+        binding.placeStartTag.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.deepgreen));
+        binding.placeEndTag.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.deepgreen));
+        binding.button.setText("기록 완료");
+        binding.button.setEnabled(true);
+        binding.button.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.deepgreen));
+
+        binding.button.setOnClickListener(v -> {
+
+            car.setTotalMileage(mileLog.getMileEnd());
+            carPref.saveCar(car);
+            mileLogDAO.insertLog(mileLog);
+            mileLogPref.clearLogData();
+            Toast.makeText(RecordActivity.this, "운행이 기록되었습니다.", Toast.LENGTH_SHORT).show();
+            finish();
+        });
     }
 
 }

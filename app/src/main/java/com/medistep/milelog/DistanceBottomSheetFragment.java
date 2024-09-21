@@ -1,58 +1,51 @@
 package com.medistep.milelog;
 
+import android.content.Context;
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import android.widget.EditText;
+import android.widget.Toast;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link DistanceBottomSheetFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import androidx.annotation.NonNull;
+
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.medistep.milelog.data.pref.CarPref;
+import com.medistep.milelog.model.Car;
+
 public class DistanceBottomSheetFragment extends BottomSheetDialogFragment  {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
-
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    private OnMileageUpdatedListener listener;  // Listener 인터페이스
 
     public DistanceBottomSheetFragment() {
-        // Required empty public constructor
+    }// Listener 인터페이스 정의
+    public interface OnMileageUpdatedListener {
+        void onMileageUpdated(int newMileage);
     }
-
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment DistanceBottomSheetFragment.
-     */
-    // TODO: Rename and change types and number of parameters
     public static DistanceBottomSheetFragment newInstance(String param1, String param2) {
         DistanceBottomSheetFragment fragment = new DistanceBottomSheetFragment();
         Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
         fragment.setArguments(args);
         return fragment;
+    }
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        try {
+            // Activity가 이 인터페이스를 구현했는지 확인하고 연결
+            listener = (OnMileageUpdatedListener) context;
+        } catch (ClassCastException e) {
+            throw new ClassCastException(context.toString() + " must implement OnMileageUpdatedListener");
+        }
     }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
         }
     }
 
@@ -60,6 +53,51 @@ public class DistanceBottomSheetFragment extends BottomSheetDialogFragment  {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_distance_bottom_sheet, container, false);
+        View view = inflater.inflate(R.layout.fragment_distance_bottom_sheet, container, false);
+
+        // CarPref 인스턴스를 생성하고 Car 객체 로드
+        CarPref carPref = new CarPref(getContext());
+        Car car = carPref.loadCar();
+
+        // totalMileage 가져오기
+        int totalMileage = car.getTotalMileage();
+
+        // TextView를 찾아 totalMileage 값을 설정
+        EditText totalMileageEditText = view.findViewById(R.id.editTextNumber); // 해당 TextView ID로 변경 필요
+        totalMileageEditText.setText(String.valueOf(totalMileage));
+
+        // 버튼 클릭 이벤트 설정
+        view.findViewById(R.id.button).setOnClickListener(v -> {
+            // EditText에서 새로운 totalMileage 값 가져오기
+            String newMileageStr = totalMileageEditText.getText().toString();
+
+            if (!newMileageStr.isEmpty()) {
+                int newTotalMileage = Integer.parseInt(newMileageStr);
+
+                // Car의 totalMileage 업데이트
+                car.setTotalMileage(newTotalMileage);
+                carPref.saveCar(car);  // Car 데이터를 SharedPreferences에 저장
+
+                // 업데이트 성공 메시지
+                Toast.makeText(getContext(), "주행거리가 갱신되었습니다.", Toast.LENGTH_SHORT).show();
+                // Listener를 통해 Activity로 업데이트된 mileage 전달
+                if (listener != null) {
+                    listener.onMileageUpdated(newTotalMileage);
+                }
+
+                dismiss();
+            } else {
+                // EditText가 비어있을 때 오류 메시지
+                Toast.makeText(getContext(), "주행거리를 입력해주세요.", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        return view;
     }
+    @Override
+    public void onDetach() {
+        super.onDetach();
+        listener = null;  // Fragment가 Detach될 때 listener 해제
+    }
+
 }
