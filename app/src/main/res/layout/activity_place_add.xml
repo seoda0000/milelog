@@ -122,7 +122,7 @@
             <EditText
                 android:id="@+id/memoText"
                 style="@style/IconEditText"
-                android:hint="도로명 주소를 입력해주세요"
+                android:hint="비고"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/memoIcon"
