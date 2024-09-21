@@ -4,7 +4,6 @@ import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Environment;
 import android.util.Log;
 import android.view.View;
 import android.widget.DatePicker;
@@ -15,8 +14,10 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.medistep.milelog.data.dao.MileLogDAO;
+import com.medistep.milelog.data.pref.DriverPref;
 import com.medistep.milelog.databinding.ActivityLogBinding;
 import com.medistep.milelog.model.MileLog;
+import com.medistep.milelog.model.Driver;
 
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -28,6 +29,8 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -44,6 +47,8 @@ public class LogActivity extends AppCompatActivity {
     private MileLogDAO mileLogDAO;
     private List<MileLog> filteredlogList;
     private Date startDate, endDate;
+    private DriverPref driverPref;
+    private Driver driver;
 
     // 로그의 날짜 형식
     private SimpleDateFormat logDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault());
@@ -56,6 +61,9 @@ public class LogActivity extends AppCompatActivity {
         binding = ActivityLogBinding.inflate(getLayoutInflater());
         View view = binding.getRoot();
         setContentView(view);
+
+        driverPref = new DriverPref(this);
+        driver = driverPref.loadDriver();
 
         // DAO 초기화 및 로그 데이터 로드
         mileLogDAO = new MileLogDAO(this);
@@ -131,17 +139,39 @@ public class LogActivity extends AppCompatActivity {
         headerRow.createCell(15).setCellValue("through");
         headerRow.createCell(16).setCellValue("to");
 
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+        LocalDateTime dateTime;
         // 로그 데이터 작성
         int rowNum = 1;
         for (MileLog log : filteredLogList) {
             Row row = sheet.createRow(rowNum++);
-            row.createCell(0).setCellValue(log.getLogPk());
-            row.createCell(1).setCellValue(log.getMileStart());
-            row.createCell(2).setCellValue(log.getMileEnd());
-            row.createCell(3).setCellValue(log.getPlaceStart());
-            row.createCell(4).setCellValue(log.getPlaceEnd());
-            row.createCell(5).setCellValue(log.getDate());
-            row.createCell(6).setCellValue(log.getCategory());
+
+
+            // 문자열을 LocalDateTime으로 파싱
+            dateTime = LocalDateTime.parse(log.getDate(), formatter);
+
+            // 연도, 월, 일 추출
+            int year = dateTime.getYear();
+            int month = dateTime.getMonthValue();
+            int day = dateTime.getDayOfMonth();
+
+            row.createCell(0).setCellValue(year);
+            row.createCell(0).setCellValue(month);
+            row.createCell(0).setCellValue(day);
+            row.createCell(0).setCellValue("대표");
+            row.createCell(0).setCellValue(driver.getName());
+            row.createCell(0).setCellValue("업무용(왕복)");
+            row.createCell(3).setCellValue(log.getPlaceStart().getCategory());
+            row.createCell(3).setCellValue(log.getPlaceStart().getName());
+            row.createCell(3).setCellValue(log.getPlaceStart().getAddress());
+            row.createCell(3).setCellValue(log.getPlaceEnd().getCategory());
+            row.createCell(3).setCellValue(log.getPlaceEnd().getName());
+            row.createCell(3).setCellValue(log.getPlaceEnd().getAddress());
+            row.createCell(1).setCellValue(log.getMileStart()-log.getMileEnd());
+            row.createCell(1).setCellValue("");
+            row.createCell(4).setCellValue(log.getMileStart());
+            row.createCell(5).setCellValue("");
+            row.createCell(6).setCellValue(log.getMileEnd());
         }
 
         // 임시 디렉토리에서 파일 생성

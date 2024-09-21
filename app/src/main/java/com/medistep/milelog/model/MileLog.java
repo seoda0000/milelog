@@ -4,15 +4,17 @@ public class MileLog {
     private Integer logPk;
     private Integer mileStart;
     private Integer mileEnd;
-    private Integer placeStart;
-    private Integer placeEnd;
+    private Place placeStart;
+    private Place placeEnd;
     private String date;
     private String category;
+    private String memo;
 
     // 생성자
     public MileLog() {
     }
-    public MileLog(Integer logPk, Integer mileStart, Integer mileEnd, Integer placeStart, Integer placeEnd, String date, String category) {
+
+    public MileLog(Integer logPk, Integer mileStart, Integer mileEnd, Place placeStart, Place placeEnd, String date, String category, String memo) {
         this.logPk = logPk;
         this.mileStart = mileStart;
         this.mileEnd = mileEnd;
@@ -20,6 +22,7 @@ public class MileLog {
         this.placeEnd = placeEnd;
         this.date = date;
         this.category = category;
+        this.memo = memo;
     }
 
     // 게터 및 세터 메서드
@@ -47,19 +50,19 @@ public class MileLog {
         this.mileEnd = mileEnd;
     }
 
-    public Integer getPlaceStart() {
+    public Place getPlaceStart() {
         return placeStart;
     }
 
-    public void setPlaceStart(Integer placeStart) {
+    public void setPlaceStart(Place placeStart) {
         this.placeStart = placeStart;
     }
 
-    public Integer getPlaceEnd() {
+    public Place getPlaceEnd() {
         return placeEnd;
     }
 
-    public void setPlaceEnd(Integer placeEnd) {
+    public void setPlaceEnd(Place placeEnd) {
         this.placeEnd = placeEnd;
     }
 
@@ -79,16 +82,25 @@ public class MileLog {
         this.category = category;
     }
 
+    public String getMemo() {
+        return memo;
+    }
+
+    public void setMemo(String memo) {
+        this.memo = memo;
+    }
+
     @Override
     public String toString() {
         return "Log{" +
                 "logPk=" + logPk +
                 ", mileStart=" + mileStart +
                 ", mileEnd=" + mileEnd +
-                ", placeStart=" + placeStart +
-                ", placeEnd=" + placeEnd +
+                ", placeStart=" + placeStart.getName() +
+                ", placeEnd=" + placeEnd.getName() +
                 ", date='" + date + '\'' +
                 ", category='" + category + '\'' +
+                ", memo='" + memo + '\'' +
                 '}';
     }
 }

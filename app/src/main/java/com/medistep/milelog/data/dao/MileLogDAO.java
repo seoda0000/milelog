@@ -7,6 +7,7 @@ import android.database.sqlite.SQLiteDatabase;
 
 import com.medistep.milelog.data.db.DatabaseHelper;
 import com.medistep.milelog.model.MileLog;
+import com.medistep.milelog.model.Place;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,11 +15,13 @@ import java.util.List;
 public class MileLogDAO {
 
     private SQLiteDatabase db;
+    private PlaceDAO placeDAO;  // PlaceDAO 추가
 
-    // 생성자: 데이터베이스를 초기화합니다.
+    // 생성자: 데이터베이스와 PlaceDAO를 초기화합니다.
     public MileLogDAO(Context context) {
         DatabaseHelper dbHelper = new DatabaseHelper(context);
         this.db = dbHelper.getWritableDatabase();
+        this.placeDAO = new PlaceDAO(context);  // PlaceDAO 초기화
     }
 
     // 로그 삽입
@@ -26,10 +29,11 @@ public class MileLogDAO {
         ContentValues values = new ContentValues();
         values.put("mile_start", mileLog.getMileStart());
         values.put("mile_end", mileLog.getMileEnd());
-        values.put("place_start", mileLog.getPlaceStart());
-        values.put("place_end", mileLog.getPlaceEnd());
+        values.put("place_start", mileLog.getPlaceStart().getPlacePk());  // Place의 PK 사용
+        values.put("place_end", mileLog.getPlaceEnd().getPlacePk());      // Place의 PK 사용
         values.put("date", mileLog.getDate());
         values.put("category", mileLog.getCategory());
+        values.put("memo", mileLog.getMemo());
 
         return db.insert("log", null, values);  // 로그 삽입
     }
@@ -44,12 +48,17 @@ public class MileLogDAO {
                 Integer logPk = cursor.getInt(cursor.getColumnIndexOrThrow("log_pk"));
                 Integer mileStart = cursor.getInt(cursor.getColumnIndexOrThrow("mile_start"));
                 Integer mileEnd = cursor.getInt(cursor.getColumnIndexOrThrow("mile_end"));
-                Integer placeStart = cursor.getInt(cursor.getColumnIndexOrThrow("place_start"));
-                Integer placeEnd = cursor.getInt(cursor.getColumnIndexOrThrow("place_end"));
+                Integer placeStartPk = cursor.getInt(cursor.getColumnIndexOrThrow("place_start"));
+                Integer placeEndPk = cursor.getInt(cursor.getColumnIndexOrThrow("place_end"));
                 String date = cursor.getString(cursor.getColumnIndexOrThrow("date"));
-                String category = cursor.getString(cursor.getColumnIndexOrThrow("category"));  // category 읽기
+                String category = cursor.getString(cursor.getColumnIndexOrThrow("category"));
+                String memo = cursor.getString(cursor.getColumnIndexOrThrow("memo"));
 
-                mileLogs.add(new MileLog(logPk, mileStart, mileEnd, placeStart, placeEnd, date, category));
+                // placeStart와 placeEnd는 PlaceDAO를 통해 가져옵니다.
+                Place placeStart = placeDAO.getPlace(placeStartPk);
+                Place placeEnd = placeDAO.getPlace(placeEndPk);
+
+                mileLogs.add(new MileLog(logPk, mileStart, mileEnd, placeStart, placeEnd, date, category, memo));
             } while (cursor.moveToNext());
         }
         cursor.close();
@@ -63,13 +72,18 @@ public class MileLogDAO {
         if (cursor != null && cursor.moveToFirst()) {
             Integer mileStart = cursor.getInt(cursor.getColumnIndexOrThrow("mile_start"));
             Integer mileEnd = cursor.getInt(cursor.getColumnIndexOrThrow("mile_end"));
-            Integer placeStart = cursor.getInt(cursor.getColumnIndexOrThrow("place_start"));
-            Integer placeEnd = cursor.getInt(cursor.getColumnIndexOrThrow("place_end"));
+            Integer placeStartPk = cursor.getInt(cursor.getColumnIndexOrThrow("place_start"));
+            Integer placeEndPk = cursor.getInt(cursor.getColumnIndexOrThrow("place_end"));
             String date = cursor.getString(cursor.getColumnIndexOrThrow("date"));
             String category = cursor.getString(cursor.getColumnIndexOrThrow("category"));
+            String memo = cursor.getString(cursor.getColumnIndexOrThrow("memo"));
+
+            // PlaceDAO를 사용하여 Place 객체를 가져옵니다.
+            Place placeStart = placeDAO.getPlace(placeStartPk);
+            Place placeEnd = placeDAO.getPlace(placeEndPk);
 
             cursor.close();
-            return new MileLog(logPk, mileStart, mileEnd, placeStart, placeEnd, date, category);
+            return new MileLog(logPk, mileStart, mileEnd, placeStart, placeEnd, date, category, memo);
         }
 
         if (cursor != null) {
@@ -83,10 +97,11 @@ public class MileLogDAO {
         ContentValues values = new ContentValues();
         values.put("mile_start", mileLog.getMileStart());
         values.put("mile_end", mileLog.getMileEnd());
-        values.put("place_start", mileLog.getPlaceStart());
-        values.put("place_end", mileLog.getPlaceEnd());
+        values.put("place_start", mileLog.getPlaceStart().getPlacePk());  // Place의 PK 사용
+        values.put("place_end", mileLog.getPlaceEnd().getPlacePk());      // Place의 PK 사용
         values.put("date", mileLog.getDate());
-        values.put("category", mileLog.getCategory());  // memo 필드 업데이트
+        values.put("category", mileLog.getCategory());
+        values.put("memo", mileLog.getMemo());
 
         return db.update("log", values, "log_pk = ?", new String[]{String.valueOf(mileLog.getLogPk())});
     }

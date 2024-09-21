@@ -122,7 +122,7 @@ public class RecordActivity extends AppCompatActivity {
                 binding.placeStartText.setText(placeStart.getName());
                 binding.placeStartAddress.setText(placeStart.getAddress());
                 binding.placeStartAddress.setVisibility(View.VISIBLE);
-                mileLog.setPlaceStart(placeStart.getPlacePk());
+                mileLog.setPlaceStart(placeStart);
 
             } else if (type.equals(PlaceType.END)) {
                 placeEnd = (Place) intent.getSerializableExtra(IntentTag.RECORD_PLACE);
@@ -136,7 +136,7 @@ public class RecordActivity extends AppCompatActivity {
                 binding.categoryText.setText(placeEnd.getCategory());
 
                 mileLog.setMileEnd(Integer.valueOf(distanceEnd));
-                mileLog.setPlaceEnd(placeEnd.getPlacePk());
+                mileLog.setPlaceEnd(placeEnd);
                 mileLog.setCategory(placeEnd.getCategory());
             }
         }
