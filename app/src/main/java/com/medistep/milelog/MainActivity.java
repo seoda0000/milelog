@@ -83,7 +83,6 @@ public class MainActivity extends AppCompatActivity implements TotalMileageFragm
                 if (mileLog.getDate() == null) { // 운행 전
 
                     binding.mainBannerImg.setVisibility(View.VISIBLE);
-                    binding.mainBannerLottie.setVisibility(View.GONE);
                     binding.mainBannerTitle.setText("운행 기록하기");
                     binding.mainBannerDesc.setText(car.getType());
                     binding.mainBannerBtn.setBackground(ContextCompat.getDrawable(this, R.drawable.round_rectangle_deepgreen));

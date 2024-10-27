@@ -174,6 +174,7 @@
         app:lottie_autoPlay="true"
         app:lottie_loop="true"
         app:lottie_rawRes="@raw/lottie_car_animation"
+        android:visibility="gone"
         app:layout_constraintTop_toTopOf="@+id/main_distance"
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="10dp"
