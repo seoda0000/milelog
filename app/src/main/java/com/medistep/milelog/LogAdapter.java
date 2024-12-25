@@ -4,10 +4,12 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.medistep.milelog.model.MileLog;
+
 import java.util.List;
 
 public class LogAdapter extends RecyclerView.Adapter<LogAdapter.LogViewHolder> {
@@ -49,7 +51,7 @@ public class LogAdapter extends RecyclerView.Adapter<LogAdapter.LogViewHolder> {
         private TextView placeStartTextView;
         private TextView placeEndTextView;
         private TextView dateTextView;
-        private TextView categoryTextView;
+        private TextView totalKmTextView;
 
         public LogViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -58,16 +60,16 @@ public class LogAdapter extends RecyclerView.Adapter<LogAdapter.LogViewHolder> {
             placeStartTextView = itemView.findViewById(R.id.placeStartTextView);
             placeEndTextView = itemView.findViewById(R.id.placeEndTextView);
             dateTextView = itemView.findViewById(R.id.dateTextView);
-            categoryTextView = itemView.findViewById(R.id.categoryTextView);
+            totalKmTextView = itemView.findViewById(R.id.totalKmTextView);
         }
 
         public void bind(MileLog mileLog) {
-            mileStartTextView.setText("Mile Start: " + mileLog.getMileStart());
-            mileEndTextView.setText("Mile End: " + mileLog.getMileEnd());
-            placeStartTextView.setText("Place Start: " + mileLog.getPlaceStart().getName());
-            placeEndTextView.setText("Place End: " + mileLog.getPlaceEnd().getName());
-            dateTextView.setText("Date: " + mileLog.getDate());
-            categoryTextView.setText("Category: " + mileLog.getCategory());
+            mileStartTextView.setText(mileLog.getMileStart() + "km");
+            mileEndTextView.setText(mileLog.getMileEnd() + "km");
+            placeStartTextView.setText(mileLog.getPlaceStart().getName());
+            placeEndTextView.setText(mileLog.getPlaceEnd().getName());
+            dateTextView.setText(mileLog.getDate());
+            totalKmTextView.setText((mileLog.getMileEnd() - mileLog.getMileStart()) + "km");
         }
     }
 }
