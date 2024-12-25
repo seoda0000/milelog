@@ -3,10 +3,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    tools:context=".MainActivity"
     style="@style/ActivityContainer"
     android:clipChildren="false"
-    android:clipToPadding="false">
+    android:clipToPadding="false"
+    tools:context=".MainActivity">
 
     <ImageView
         android:id="@+id/imageView"
@@ -23,6 +23,8 @@
         android:id="@+id/main_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginVertical="20dp"
+
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -31,13 +33,13 @@
 
         <TextView
             android:id="@+id/main_text_date"
-            android:text="2024년 8월 3일"
-            style="@style/H2"/>
+            style="@style/H2"
+            android:text="2024년 8월 3일" />
 
         <TextView
             android:id="@+id/main_text_hello"
-            android:text="만나서 반가워요, 운전자님 👋"
             style="@style/H2"
+            android:text="만나서 반가워요, 운전자님 👋"
             app:layout_constraintEnd_toEndOf="@+id/main_text_date"
             app:layout_constraintStart_toStartOf="@+id/main_text_date"
             app:layout_constraintTop_toBottomOf="@+id/main_text_date" />
@@ -120,6 +122,7 @@
             android:id="@+id/main_banner"
             android:layout_width="match_parent"
             android:layout_height="166dp"
+            android:layout_marginVertical="20dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -138,14 +141,14 @@
 
                 <TextView
                     android:id="@+id/main_banner_title"
-                    android:text="운전자 등록하기"
                     style="@style/H1"
+                    android:text="운전자 등록하기"
                     android:textColor="@color/white" />
 
                 <TextView
                     android:id="@+id/main_banner_desc"
-                    android:text="처음 오셨나요?"
                     style="@style/H4"
+                    android:text="처음 오셨나요?"
                     android:textColor="@color/white" />
             </LinearLayout>
 
@@ -158,42 +161,39 @@
                 app:srcCompat="@drawable/img_vehicle" />
 
 
-
-
-
         </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-
-
     </androidx.constraintlayout.widget.ConstraintLayout>
+
     <com.airbnb.lottie.LottieAnimationView
         android:id="@+id/mainBannerLottie"
         android:layout_width="500dp"
         android:layout_height="400dp"
+        android:layout_marginLeft="20dp"
+        android:layout_marginTop="10dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/main_distance"
         app:lottie_autoPlay="true"
         app:lottie_loop="true"
-        app:lottie_rawRes="@raw/lottie_car_animation"
-        android:visibility="gone"
-        app:layout_constraintTop_toTopOf="@+id/main_distance"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginTop="10dp"
-        android:layout_marginLeft="20dp"/>
+        app:lottie_rawRes="@raw/lottie_car_animation" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/main_button_group"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="160dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/main_banner_area">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/main_button_driver"
-            android:layout_width="100dp"
-            android:layout_height="144dp"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
             android:background="@drawable/img_button"
             app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/main_button_car"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -201,6 +201,7 @@
                 android:id="@+id/main_button_driver_icon"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
+                app:layout_constraintBottom_toTopOf="@+id/main_button_driver_text"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -208,9 +209,9 @@
 
             <TextView
                 android:id="@+id/main_button_driver_text"
-                android:layout_marginTop="20dp"
-                android:text="운전자"
                 style="@style/H3"
+                android:text="운전자"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/main_button_driver_icon" />
@@ -218,8 +219,9 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/main_button_car"
-            android:layout_width="100dp"
-            android:layout_height="144dp"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginHorizontal="10dp"
             android:background="@drawable/img_button"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/main_button_location"
@@ -230,16 +232,18 @@
                 android:id="@+id/main_button_car_icon"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
+                app:layout_constraintBottom_toTopOf="@+id/main_button_car_text"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
+
                 app:srcCompat="@drawable/icon_round_car" />
 
             <TextView
                 android:id="@+id/main_button_car_text"
-                android:layout_marginTop="20dp"
-                android:text="차량"
                 style="@style/H3"
+                android:text="차량"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/main_button_car_icon" />
@@ -247,17 +251,19 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/main_button_location"
-            android:layout_width="100dp"
-            android:layout_height="144dp"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
             android:background="@drawable/img_button"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/main_button_car"
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
                 android:id="@+id/main_button_location_icon"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
+                app:layout_constraintBottom_toTopOf="@+id/main_button_location_text"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -265,9 +271,9 @@
 
             <TextView
                 android:id="@+id/main_button_location_text"
-                android:layout_marginTop="20dp"
-                android:text="방문처"
                 style="@style/H3"
+                android:text="방문처"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/main_button_location_icon" />
@@ -285,7 +291,7 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/main_log_text"
             android:layout_width="0dp"
-            android:layout_height="83dp"
+            android:layout_height="90dp"
             android:background="@drawable/round_rectangle"
             android:backgroundTint="@color/backround"
             android:orientation="vertical"
@@ -295,8 +301,8 @@
 
             <TextView
                 android:id="@+id/main_log_title"
-                android:text="기간별 일지 보기"
                 style="@style/H1"
+                android:text="기간별 일지 보기"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -305,8 +311,9 @@
 
         <ImageView
             android:id="@+id/main_log_img"
-            android:layout_width="97dp"
-            android:layout_height="53dp"
+            android:layout_width="100dp"
+            android:layout_height="0dp"
+            android:layout_marginRight="20dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:srcCompat="@drawable/img_calendar" />
