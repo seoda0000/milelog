@@ -48,7 +48,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/icon_people" />
+                app:srcCompat="@drawable/icon_place_smile" />
 
             <EditText
                 android:id="@+id/nameText"
@@ -71,7 +71,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/icon_company" />
+                app:srcCompat="@drawable/icon_flag" />
 
             <EditText
                 android:id="@+id/categoryText"
@@ -94,7 +94,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/icon_mail" />
+                app:srcCompat="@drawable/icon_place" />
 
             <EditText
                 android:id="@+id/addressText"
@@ -117,7 +117,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/icon_mail" />
+                app:srcCompat="@drawable/icon_memo" />
 
             <EditText
                 android:id="@+id/memoText"

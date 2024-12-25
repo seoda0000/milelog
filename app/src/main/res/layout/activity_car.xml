@@ -61,7 +61,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/icon_people" />
+                app:srcCompat="@drawable/icon_car" />
 
             <EditText
                 android:id="@+id/typeText"
@@ -83,7 +83,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/icon_company" />
+                app:srcCompat="@drawable/icon_plate" />
 
             <EditText
                 android:id="@+id/numberText"
@@ -99,14 +99,17 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/legalPersonalBtn"
-                android:layout_width="175dp"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginRight="10dp"
                 android:background="@drawable/round_text_rectangle"
                 app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/legalCorporateBtn"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
@@ -116,7 +119,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/icon_mail" />
+                    app:srcCompat="@drawable/icon_personal" />
 
 
                 <TextView
@@ -124,6 +127,7 @@
                     style="@style/H3"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginRight="5dp"
                     android:text="개인"
                     android:textColor="@color/grey"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -136,11 +140,13 @@
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/legalCorporateBtn"
-                android:layout_width="175dp"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
                 android:background="@drawable/round_text_rectangle"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/legalPersonalBtn"
                 app:layout_constraintTop_toTopOf="parent">
 
                 <ImageView
@@ -149,7 +155,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/icon_mail" />
+                    app:srcCompat="@drawable/icon_corporate" />
 
                 <TextView
                     android:id="@+id/corporateText"

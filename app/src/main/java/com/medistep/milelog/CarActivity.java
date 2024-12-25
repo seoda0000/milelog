@@ -7,6 +7,7 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -17,6 +18,8 @@ import com.medistep.milelog.data.pref.DriverPref;
 import com.medistep.milelog.databinding.ActivityCarBinding;
 import com.medistep.milelog.model.Car;
 import com.medistep.milelog.model.Driver;
+
+import java.util.Objects;
 
 public class CarActivity extends AppCompatActivity {
 
@@ -32,6 +35,8 @@ public class CarActivity extends AppCompatActivity {
     private ConstraintLayout legalPersonalBtn;
     private ConstraintLayout legalCorporateBtn;
     private Button button;
+    private ImageView personalIcon;
+    private ImageView corporateIcon;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,6 +62,8 @@ public class CarActivity extends AppCompatActivity {
         button = binding.button;
         legalPersonalBtn = binding.legalPersonalBtn;
         legalCorporateBtn = binding.legalCorporateBtn;
+        personalIcon = binding.personalIcon;
+        corporateIcon = binding.corporateIcon;
 
         TextWatcher textWatcher = new TextWatcher() {
             @Override
@@ -77,23 +84,27 @@ public class CarActivity extends AppCompatActivity {
         numberText.addTextChangedListener(textWatcher);
         mileageText.addTextChangedListener(textWatcher);
 
-        legalPersonalBtn.setOnClickListener(v-> {
-            legalPersonalBtn.setBackgroundColor(ContextCompat.getColor(this, R.color.deepgreen));
+        legalPersonalBtn.setOnClickListener(v -> {
+            legalCorporateBtn.setBackground(ContextCompat.getDrawable(this, R.drawable.round_rectangle_background));
+            legalPersonalBtn.setBackground(ContextCompat.getDrawable(this, R.drawable.round_rectangle_deepgreen));
+            corporateIcon.setImageResource(R.drawable.icon_corporate);
+            personalIcon.setImageResource(R.drawable.icon_personal_white);
             binding.personalText.setTextColor(ContextCompat.getColor(this, R.color.white));
-            legalCorporateBtn.setBackgroundColor(ContextCompat.getColor(this, R.color.backround));
             binding.corporateText.setTextColor(ContextCompat.getColor(this, R.color.grey));
-            legalEntity="개인";
-        });
-        
-        legalCorporateBtn.setOnClickListener(v-> {
-            legalPersonalBtn.setBackgroundColor(ContextCompat.getColor(this, R.color.backround));
-            binding.personalText.setTextColor(ContextCompat.getColor(this, R.color.grey));
-            legalCorporateBtn.setBackgroundColor(ContextCompat.getColor(this, R.color.deepgreen));
-            binding.corporateText.setTextColor(ContextCompat.getColor(this, R.color.white));
-            legalEntity="법인";
+            legalEntity = "개인";
         });
 
-        button.setOnClickListener(v-> {
+        legalCorporateBtn.setOnClickListener(v -> {
+            binding.personalText.setTextColor(ContextCompat.getColor(this, R.color.grey));
+            legalPersonalBtn.setBackground(ContextCompat.getDrawable(this, R.drawable.round_rectangle_background));
+            legalCorporateBtn.setBackground(ContextCompat.getDrawable(this, R.drawable.round_rectangle_deepgreen));
+            corporateIcon.setImageResource(R.drawable.icon_corporate_white);
+            personalIcon.setImageResource(R.drawable.icon_personal);
+            binding.corporateText.setTextColor(ContextCompat.getColor(this, R.color.white));
+            legalEntity = "법인";
+        });
+
+        button.setOnClickListener(v -> {
             car.setType(typeText.getText().toString());
             car.setNumber(numberText.getText().toString());
             car.setLegalEntity(legalEntity);
@@ -125,13 +136,17 @@ public class CarActivity extends AppCompatActivity {
 
             legalEntity = car.getLegalEntity();
 
-            if (legalEntity == "개인") {
-                legalPersonalBtn.setBackgroundColor(ContextCompat.getColor(this, R.color.deepgreen));
+            if (Objects.equals(legalEntity, "개인")) {
+                legalPersonalBtn.setBackground(ContextCompat.getDrawable(this, R.drawable.round_rectangle_deepgreen));
+                legalCorporateBtn.setBackground(ContextCompat.getDrawable(this, R.drawable.round_rectangle_background));
                 binding.personalText.setTextColor(ContextCompat.getColor(this, R.color.white));
 
+                personalIcon.setImageResource(R.drawable.icon_personal_white);
             } else {
-                legalCorporateBtn.setBackgroundColor(ContextCompat.getColor(this, R.color.deepgreen));
+                legalCorporateBtn.setBackground(ContextCompat.getDrawable(this, R.drawable.round_rectangle_deepgreen));
+                legalPersonalBtn.setBackground(ContextCompat.getDrawable(this, R.drawable.round_rectangle_background));
                 binding.corporateText.setTextColor(ContextCompat.getColor(this, R.color.white));
+                corporateIcon.setImageResource(R.drawable.icon_corporate_white);
             }
 
             button.setBackgroundColor(ContextCompat.getColor(this, R.color.deepgreen));

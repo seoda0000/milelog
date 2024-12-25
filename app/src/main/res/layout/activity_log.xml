@@ -34,25 +34,66 @@
         android:id="@+id/datePicker"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginVertical="20dp"
+        android:background="@drawable/round_rectangle_background"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/title">
 
         <TextView
             android:id="@+id/startDateText"
+            style="@style/H2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="시작날짜 선택"
+            android:text="처음"
+            android:textColor="@color/deepgreen"
+            app:layout_constraintBottom_toTopOf="@+id/fromText"
+            app:layout_constraintEnd_toStartOf="@+id/nextIcon"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/endDateText"
+            android:id="@+id/fromText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="종료날짜 선택"
+            android:text="부터"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/startDateText"
+            app:layout_constraintStart_toStartOf="@+id/startDateText"
+            app:layout_constraintTop_toBottomOf="@id/startDateText" />
+
+        <ImageView
+            android:id="@+id/nextIcon"
+            style="@style/Icon"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/endDateText"
+            app:layout_constraintStart_toEndOf="@+id/startDateText"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/icon_next" />
+
+        <TextView
+            android:id="@+id/endDateText"
+            style="@style/H2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="끝"
+            android:textColor="@color/deepgreen"
+            app:layout_constraintBottom_toTopOf="@+id/toText"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/nextIcon"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/toText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="까지"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/endDateText"
+            app:layout_constraintStart_toStartOf="@+id/endDateText"
+            app:layout_constraintTop_toBottomOf="@id/endDateText" />
+
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 
@@ -70,10 +111,12 @@
         android:id="@+id/logRecyclerView"
         android:layout_width="0dp"
         android:layout_height="0dp"
+
+        android:layout_marginVertical="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/datePicker"/>
+        app:layout_constraintTop_toBottomOf="@+id/datePicker" />
 
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
