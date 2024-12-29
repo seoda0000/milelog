@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -36,6 +37,7 @@ public class PlaceAddActivity extends AppCompatActivity {
     private Button saveButton;
     private PlaceDAO placeDAO;
     private Place selectedPlace;
+    private ImageButton backButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,6 +64,9 @@ public class PlaceAddActivity extends AppCompatActivity {
         memoEditText = binding.memoText;
         isStarredCheckBox = binding.isStarredCheckBox;
         saveButton = binding.saveButton;
+        backButton = binding.backButton;
+
+        backButton.setOnClickListener(v -> finish());
 
         // 수정: 정보 채우기
         if (selectedPlace != null) {

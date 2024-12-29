@@ -70,7 +70,7 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:srcCompat="@drawable/icon_date" />
 
-                <EditText
+                <TextView
                     android:id="@+id/dateText"
                     style="@style/IconEditText"
                     android:hint="날짜을 입력해주세요"
@@ -92,7 +92,7 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:srcCompat="@drawable/icon_time" />
 
-                <EditText
+                <TextView
                     android:id="@+id/timeText"
                     style="@style/IconEditText"
                     android:hint="시간을 입력해주세요"

@@ -7,6 +7,7 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.ImageButton;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -33,6 +34,7 @@ public class PlaceListActivity extends AppCompatActivity {
     private List<Place> placeList;
     private List<Place> filteredPlaceList;
     private EditText searchEditText;
+    private ImageButton backButton;
 
     private String from;
 
@@ -67,6 +69,9 @@ public class PlaceListActivity extends AppCompatActivity {
     }
 
     private void initView() {
+        backButton = binding.backButton;
+
+        backButton.setOnClickListener(v -> finish());
 
         if (from == null) {
 

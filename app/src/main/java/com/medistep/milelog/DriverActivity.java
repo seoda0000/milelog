@@ -7,6 +7,7 @@ import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -31,6 +32,7 @@ public class DriverActivity extends AppCompatActivity {
     private EditText companyText;
     private EditText emailText;
     private Button button;
+    private ImageButton backButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,6 +54,9 @@ public class DriverActivity extends AppCompatActivity {
         companyText = binding.companyText;
         emailText = binding.emailText;
         button = binding.button;
+        backButton = binding.backButton;
+
+        backButton.setOnClickListener(v -> finish());
 
         TextWatcher textWatcher = new TextWatcher() {
             @Override

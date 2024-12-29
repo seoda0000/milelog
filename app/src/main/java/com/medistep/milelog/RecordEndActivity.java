@@ -5,6 +5,7 @@ import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.ImageButton;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -32,6 +33,7 @@ public class RecordEndActivity extends AppCompatActivity {
     ConstraintLayout afterButton;
     boolean isEnd;
     Car car;
+    private ImageButton backButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,6 +55,9 @@ public class RecordEndActivity extends AppCompatActivity {
     }
 
     private void initView() {
+        backButton = binding.backButton;
+
+        backButton.setOnClickListener(v -> finish());
 
         // 장소 설정
         binding.nameTextView.setText(selectedPlace.getName());

@@ -37,6 +37,7 @@ public class CarActivity extends AppCompatActivity {
     private Button button;
     private ImageView personalIcon;
     private ImageView corporateIcon;
+    private ImageView backButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -64,6 +65,9 @@ public class CarActivity extends AppCompatActivity {
         legalCorporateBtn = binding.legalCorporateBtn;
         personalIcon = binding.personalIcon;
         corporateIcon = binding.corporateIcon;
+        backButton = binding.backButton;
+
+        backButton.setOnClickListener(v -> finish());
 
         TextWatcher textWatcher = new TextWatcher() {
             @Override

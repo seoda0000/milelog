@@ -1,8 +1,14 @@
 package com.medistep.milelog;
 
+import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
+import android.widget.DatePicker;
+import android.widget.ImageButton;
+import android.widget.TimePicker;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,8 +26,12 @@ import com.medistep.milelog.util.PlaceType;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class RecordActivity extends AppCompatActivity implements StartMileageFragment.OnMileageUpdatedListener {
     private static final String TAG = "RecordActivity";
@@ -34,10 +44,14 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
     boolean isEnd;
     private MileLogPref mileLogPref;
     private CarPref carPref;
+    private ImageButton backButton;
+    private LocalDate date;
+    private LocalTime time;
 
     private DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
     private DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy년 M월 d일");
     private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("a hh시 mm분", Locale.getDefault());
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,20 +72,21 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
     }
 
     private void initView() {
+        backButton = binding.backButton;
 
+        backButton.setOnClickListener(v -> finish());
 
         if (mileLog.getDate() == null) {
             // 오늘 날짜 가져오기
-            setCurrentTime(LocalDateTime.now());
-            binding.distanceStartText.setText(String.valueOf(car.getTotalMileage()) + "km");
+            setCurrentDateTime(LocalDateTime.now());
+            binding.distanceStartText.setText(car.getTotalMileage() + "km");
             mileLog.setMileStart(car.getTotalMileage());
             mileLog.setMileEnd(car.getTotalMileage());
 
         } else {
 
             completed();
-
-            setCurrentTime(LocalDateTime.parse(mileLog.getDate(), dateTimeFormatter));
+            setCurrentDateTime(LocalDateTime.parse(mileLog.getDate(), dateTimeFormatter));
             binding.distanceStartText.setText(mileLog.getMileStart() + "km");
 
             placeStart = mileLog.getPlaceStart();
@@ -95,12 +110,52 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
 
         }
 
-        binding.editDistanceStart.setOnClickListener(v->{
+
+        binding.dateText.setOnClickListener(v -> {
+
+            String[] parts = mileLog.getDate().split("T");
+            String datePart = parts[0]; // 날짜 부분: "2024-12-29"
+
+            // "-"로 분리하여 년, 월, 일을 추출
+            String[] dateComponents = datePart.split("-");
+            int year = Integer.parseInt(dateComponents[0]); // 년
+            int month = Integer.parseInt(dateComponents[1]); // 월
+            int day = Integer.parseInt(dateComponents[2]); // 일
+
+            Log.d(TAG, "initView: " + mileLog.getDate());
+            // DatePickerDialog 생성 및 띄우기
+            DatePickerDialog datePickerDialog = new DatePickerDialog(
+                    RecordActivity.this,
+                    (DatePicker view, int selectedYear, int selectedMonth, int selectedDay) -> {
+                        // 선택한 날짜를 TextView에 표시
+                        setCurrentDateTime(LocalDateTime.of(LocalDate.of(selectedYear, selectedMonth + 1, selectedDay), time));
+                    },
+                    year, month - 1, day
+            );
+            datePickerDialog.show();
+        });
+
+        // TextView 클릭 리스너 설정
+        binding.timeText.setOnClickListener(v -> {
+            // TimePickerDialog 생성 및 표시
+            TimePickerDialog timePickerDialog = new TimePickerDialog(
+                    RecordActivity.this,
+                    (TimePicker view, int selectedHour, int selectedMinute) -> {
+                        // 선택한 시간으로 TextView 업데이트
+                        setCurrentDateTime(LocalDateTime.of(date, LocalTime.of(selectedHour, selectedMinute)));
+                    },
+                    time.getHour(), time.getMinute(), true
+            );
+            timePickerDialog.show();
+        });
+
+
+        binding.editDistanceStart.setOnClickListener(v -> {
             StartMileageFragment bottomSheet = StartMileageFragment.newInstance(mileLog.getMileStart(), true);
             bottomSheet.show(getSupportFragmentManager(), bottomSheet.getTag());
         });
 
-        binding.editDistanceEnd.setOnClickListener(v->{
+        binding.editDistanceEnd.setOnClickListener(v -> {
             StartMileageFragment bottomSheet = StartMileageFragment.newInstance(mileLog.getMileEnd(), false);
             bottomSheet.show(getSupportFragmentManager(), bottomSheet.getTag());
         });
@@ -133,19 +188,16 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
 
     }
 
-    private void setCurrentTime(LocalDateTime localDateTime) {
-
-
-        // 오늘 날짜를 원하는 형식으로 포맷팅
-        String formattedDate = localDateTime.format(dateFormatter);
-        String formattedTime = localDateTime.format(timeFormatter);
-        String formattedDateTime = localDateTime.format(dateTimeFormatter);
+    private void setCurrentDateTime(LocalDateTime localDateTime) {
+        date = localDateTime.toLocalDate();
+        time = localDateTime.toLocalTime();
+        String formattedDate = date.format(dateFormatter);
+        String formattedTime = time.format(timeFormatter);
+        String formattedDateTime = LocalDateTime.of(date, time).format(dateTimeFormatter);
 
         // 텍스트뷰에 날짜와 시간 설정
         binding.dateText.setText(formattedDate);
         binding.timeText.setText(formattedTime);
-
-        // 로그 객체에 ISO 8601 형식으로 날짜-시간 설정
         mileLog.setDate(formattedDateTime);
     }
 
@@ -205,7 +257,7 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
 
         }
 
-        if (mileLog.getPlaceStart() != null && mileLog.getPlaceEnd() != null && mileLog.getMileStart() != null && mileLog.getMileEnd()!=null) {
+        if (mileLog.getPlaceStart() != null && mileLog.getPlaceEnd() != null && mileLog.getMileStart() != null && mileLog.getMileEnd() != null) {
             completed();
         } else {
 
@@ -240,14 +292,14 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
     @Override
     public void onMileageUpdated(int newMileage, boolean isStart) {
         if (isStart) {
-            binding.distanceStartText.setText(newMileage+"km");
+            binding.distanceStartText.setText(newMileage + "km");
             mileLog.setMileStart(newMileage);
         } else {
-            binding.distanceEndText.setText(newMileage+"km");
+            binding.distanceEndText.setText(newMileage + "km");
             mileLog.setMileEnd(newMileage);
         }
 
-        if (mileLog.getPlaceStart() != null && mileLog.getPlaceEnd() != null && mileLog.getMileStart() != null && mileLog.getMileEnd()!=null) {
+        if (mileLog.getPlaceStart() != null && mileLog.getPlaceEnd() != null && mileLog.getMileStart() != null && mileLog.getMileEnd() != null) {
             completed();
         }
 

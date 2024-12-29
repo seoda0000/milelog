@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.DatePicker;
+import android.widget.ImageButton;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
@@ -53,6 +54,7 @@ public class LogActivity extends AppCompatActivity {
     private Driver driver;
     private CarPref carPref;
     private Car car;
+    private ImageButton backButton;
 
     // 로그의 날짜 형식
     private SimpleDateFormat logDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault());
@@ -87,6 +89,10 @@ public class LogActivity extends AppCompatActivity {
     }
 
     private void initView() {
+        backButton = binding.backButton;
+
+        backButton.setOnClickListener(v -> finish());
+
         // 로그 데이터가 있는지 확인하고 UI 상태 업데이트
         updateUIState();
 
