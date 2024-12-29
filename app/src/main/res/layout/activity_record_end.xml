@@ -191,7 +191,7 @@
             android:layout_marginTop="30dp"
             android:backgroundTint="@color/deepgreen"
             android:gravity="center"
-            android:inputType="number"
+            android:inputType="numberDecimal"
             android:paddingBottom="0dp"
             android:text="0"
             android:textSize="60sp"

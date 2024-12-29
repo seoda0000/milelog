@@ -18,18 +18,18 @@ public class StartMileageFragment extends BottomSheetDialogFragment  {
     private OnMileageUpdatedListener listener;
     private static final String ARG_MILEAGE = "totalMileage";
     private static final String ARG_IS_START = "isStart";
-    private int mileage;
+    private Float mileage;
     private boolean isStart;
 
     public StartMileageFragment() {
     }// Listener 인터페이스 정의
     public interface OnMileageUpdatedListener {
-        void onMileageUpdated(int newMileage, boolean isStart);
+        void onMileageUpdated(Float newMileage, boolean isStart);
     }
-    public static StartMileageFragment newInstance(int mileage, boolean isStart) {
+    public static StartMileageFragment newInstance(Float mileage, boolean isStart) {
         StartMileageFragment fragment = new StartMileageFragment();
         Bundle args = new Bundle();
-        args.putInt(ARG_MILEAGE, mileage); // 전달할 데이터 추가
+        args.putFloat(ARG_MILEAGE, mileage); // 전달할 데이터 추가
         args.putBoolean(ARG_IS_START, isStart); // 전달할 데이터 추가
         fragment.setArguments(args);
         return fragment;
@@ -50,7 +50,7 @@ public class StartMileageFragment extends BottomSheetDialogFragment  {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (getArguments() != null) {
-            mileage = getArguments().getInt(ARG_MILEAGE);
+            mileage = getArguments().getFloat(ARG_MILEAGE);
             isStart = getArguments().getBoolean(ARG_IS_START);
         }
     }
@@ -74,7 +74,7 @@ public class StartMileageFragment extends BottomSheetDialogFragment  {
             String newMileageStr = totalMileageEditText.getText().toString();
 
             if (!newMileageStr.isEmpty()) {
-                int newMileage = Integer.parseInt(newMileageStr);
+                Float newMileage = Float.parseFloat(newMileageStr);
                 if (listener != null) {
                     listener.onMileageUpdated(newMileage, isStart);
                 }

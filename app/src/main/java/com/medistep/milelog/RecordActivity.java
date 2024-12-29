@@ -29,9 +29,6 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
-import java.util.Objects;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class RecordActivity extends AppCompatActivity implements StartMileageFragment.OnMileageUpdatedListener {
     private static final String TAG = "RecordActivity";
@@ -102,7 +99,7 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
                 binding.placeEndAddress.setVisibility(View.VISIBLE);
                 binding.categoryText.setText(placeEnd.getCategory());
 
-                mileLog.setMileEnd(Integer.valueOf(distanceEnd));
+                mileLog.setMileEnd(Float.valueOf(distanceEnd));
             }
         }
 
@@ -140,7 +137,13 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
         });
 
         binding.editDistanceEnd.setOnClickListener(v -> {
-            StartMileageFragment bottomSheet = StartMileageFragment.newInstance(mileLog.getMileEnd(), false);
+            StartMileageFragment bottomSheet;
+            if (mileLog.getMileEnd() != null) {
+                bottomSheet = StartMileageFragment.newInstance(mileLog.getMileEnd(), false);
+            } else {
+                bottomSheet = StartMileageFragment.newInstance(mileLog.getMileStart(), false);
+            }
+
             bottomSheet.show(getSupportFragmentManager(), bottomSheet.getTag());
         });
 
@@ -198,7 +201,7 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
                 binding.placeEndAddress.setVisibility(View.VISIBLE);
                 binding.categoryText.setText(placeEnd.getCategory());
 
-                mileLog.setMileEnd(Integer.valueOf(distanceEnd));
+                mileLog.setMileEnd(Float.valueOf(distanceEnd));
                 mileLog.setPlaceEnd(placeEnd);
                 mileLog.setCategory(placeEnd.getCategory());
             }
@@ -245,19 +248,19 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
             if (car.getTotalMileage() < mileLog.getMileEnd()) {
                 car.setTotalMileage(mileLog.getMileEnd());
                 carPref.saveCar(car);
+                mileLogDAO.insertLog(mileLog);
+                mileLogPref.clearLogData();
+                Toast.makeText(RecordActivity.this, "운행이 기록되었습니다.", Toast.LENGTH_SHORT).show();
+                finish();
             } else {
-                Toast.makeText(RecordActivity.this, "운전 후 주행거리가 줄어들었습니다. 확인해주세요.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(RecordActivity.this, "운전 후 주행거리가 변화하지 않았습니다. 확인해주세요.", Toast.LENGTH_SHORT).show();
             }
 
-            mileLogDAO.insertLog(mileLog);
-            mileLogPref.clearLogData();
-            Toast.makeText(RecordActivity.this, "운행이 기록되었습니다.", Toast.LENGTH_SHORT).show();
-            finish();
         });
     }
 
     @Override
-    public void onMileageUpdated(int newMileage, boolean isStart) {
+    public void onMileageUpdated(Float newMileage, boolean isStart) {
         if (isStart) {
             binding.distanceStartText.setText(newMileage + "km");
             mileLog.setMileStart(newMileage);

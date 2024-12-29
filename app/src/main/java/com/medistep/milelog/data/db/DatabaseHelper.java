@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "app_database.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2; // 버전 업데이트
 
     // 테이블 생성 쿼리
     private static final String CREATE_PLACE_TABLE = "CREATE TABLE place (" +
@@ -20,20 +20,18 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             "last_visit_date TEXT" +
             ");";
 
-
     private static final String CREATE_LOG_TABLE = "CREATE TABLE log (" +
             "log_pk INTEGER PRIMARY KEY AUTOINCREMENT," +
-            "mile_start INTEGER NOT NULL," +
-            "mile_end INTEGER NOT NULL," +
+            "mile_start REAL NOT NULL," +  // REAL로 변경
+            "mile_end REAL NOT NULL," +    // REAL로 변경
             "place_start INTEGER NOT NULL," +
             "place_end INTEGER NOT NULL," +
             "date TEXT NOT NULL," +
-            "category TEXT,"+
-            "memo TEXT,"+
+            "category TEXT," +
+            "memo TEXT," +
             "FOREIGN KEY (place_start) REFERENCES place(place_pk)," +
             "FOREIGN KEY (place_end) REFERENCES place(place_pk)" +
             ");";
-
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -48,8 +46,28 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS log");
-        db.execSQL("DROP TABLE IF EXISTS place");
-        onCreate(db);
+        if (oldVersion < 2) {
+            // 새 테이블 생성 및 데이터 마이그레이션
+            db.execSQL("CREATE TABLE log_new (" +
+                    "log_pk INTEGER PRIMARY KEY AUTOINCREMENT," +
+                    "mile_start REAL NOT NULL," +
+                    "mile_end REAL NOT NULL," +
+                    "place_start INTEGER NOT NULL," +
+                    "place_end INTEGER NOT NULL," +
+                    "date TEXT NOT NULL," +
+                    "category TEXT," +
+                    "memo TEXT," +
+                    "FOREIGN KEY (place_start) REFERENCES place(place_pk)," +
+                    "FOREIGN KEY (place_end) REFERENCES place(place_pk)" +
+                    ");");
+
+            // 기존 데이터 복사
+            db.execSQL("INSERT INTO log_new (log_pk, mile_start, mile_end, place_start, place_end, date, category, memo) " +
+                    "SELECT log_pk, mile_start, mile_end, place_start, place_end, date, category, memo FROM log;");
+
+            // 기존 테이블 삭제 및 이름 변경
+            db.execSQL("DROP TABLE log;");
+            db.execSQL("ALTER TABLE log_new RENAME TO log;");
+        }
     }
 }

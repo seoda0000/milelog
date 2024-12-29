@@ -2,8 +2,8 @@ package com.medistep.milelog.model;
 
 public class MileLog {
     private Integer logPk;
-    private Integer mileStart;
-    private Integer mileEnd;
+    private Float mileStart;
+    private Float mileEnd;
     private Place placeStart;
     private Place placeEnd;
     private String date;
@@ -14,7 +14,7 @@ public class MileLog {
     public MileLog() {
     }
 
-    public MileLog(Integer logPk, Integer mileStart, Integer mileEnd, Place placeStart, Place placeEnd, String date, String category, String memo) {
+    public MileLog(Integer logPk, Float mileStart, Float mileEnd, Place placeStart, Place placeEnd, String date, String category, String memo) {
         this.logPk = logPk;
         this.mileStart = mileStart;
         this.mileEnd = mileEnd;
@@ -34,19 +34,19 @@ public class MileLog {
         this.logPk = logPk;
     }
 
-    public Integer getMileStart() {
+    public Float getMileStart() {
         return mileStart;
     }
 
-    public void setMileStart(Integer mileStart) {
+    public void setMileStart(Float mileStart) {
         this.mileStart = mileStart;
     }
 
-    public Integer getMileEnd() {
+    public Float getMileEnd() {
         return mileEnd;
     }
 
-    public void setMileEnd(Integer mileEnd) {
+    public void setMileEnd(Float mileEnd) {
         this.mileEnd = mileEnd;
     }
 

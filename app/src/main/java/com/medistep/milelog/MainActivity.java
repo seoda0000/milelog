@@ -3,7 +3,6 @@ package com.medistep.milelog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ImageButton;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -19,7 +18,6 @@ import com.medistep.milelog.model.MileLog;
 public class MainActivity extends AppCompatActivity implements TotalMileageFragment.OnMileageUpdatedListener {
 
     private ActivityMainBinding binding;
-    private CarPref carPref;
     private Driver driver;
     private Car car;
     private MileLog mileLog;
@@ -30,15 +28,7 @@ public class MainActivity extends AppCompatActivity implements TotalMileageFragm
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         View view = binding.getRoot();
         setContentView(view);
-        DriverPref driverPref = new DriverPref(this);
-        carPref = new CarPref(this);
-        MileLogPref mileLogPref = new MileLogPref(this);
-
-        driver = driverPref.loadDriver();
-        car = carPref.loadCar();
-        mileLog = mileLogPref.loadLog();
-
-        checkDriverPreference();
+        updatePref();
         initView();
     }
 
@@ -69,13 +59,13 @@ public class MainActivity extends AppCompatActivity implements TotalMileageFragm
         });
     }
 
-    private void checkDriverPreference() {
+    private void checkPref() {
 
         if (driver.getName() != null) { // 기존 사용자
             binding.mainTextHello.setText("좋은 하루 보내세요, " + driver.getName() + "님 \uD83D\uDC4B");
 
             if (car.getNumber() != null) { // 기존 차량
-                updateDistance();
+                updatePref();
                 binding.mainBanner.setOnClickListener(v -> {
                     Intent intent = new Intent(MainActivity.this, RecordActivity.class);
                     startActivity(intent);
@@ -97,10 +87,7 @@ public class MainActivity extends AppCompatActivity implements TotalMileageFragm
                             "출발지 : " + mileLog.getPlaceStart().getName() + "\n"
                                     + "도착지 : " + mileLog.getPlaceEnd().getName());
                     binding.mainBannerBtn.setBackground(ContextCompat.getDrawable(this, R.drawable.round_rectangle_orange));
-
                 }
-
-
             } else {
                 binding.mainBannerTitle.setText("차량 등록하기");
                 binding.mainBannerDesc.setText("차량의 정보가 필요해요.");
@@ -109,8 +96,6 @@ public class MainActivity extends AppCompatActivity implements TotalMileageFragm
                     startActivity(intent);
                 });
             }
-
-
         } else {
             binding.mainBannerTitle.setText("운전자 등록하기");
             binding.mainBannerDesc.setText("처음 오셨나요?");
@@ -125,17 +110,25 @@ public class MainActivity extends AppCompatActivity implements TotalMileageFragm
     @Override
     protected void onResume() {
         super.onResume();
-        updateDistance();
-
+        updatePref();
     }
 
     @Override
-    public void onMileageUpdated(int newMileage) {
-        updateDistance();
+    public void onMileageUpdated(Float newMileage) {
+        updatePref();
     }
 
-    private void updateDistance() {
+    private void updatePref() {
+        DriverPref driverPref = new DriverPref(this);
+        CarPref carPref = new CarPref(this);
+        MileLogPref mileLogPref = new MileLogPref(this);
+
+        driver = driverPref.loadDriver();
         car = carPref.loadCar();
+        mileLog = mileLogPref.loadLog();
+
         binding.mainDistanceText.setText(car.getTotalMileage() + "km");
+
+        checkPref();
     }
 }

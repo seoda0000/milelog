@@ -10,11 +10,18 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.medistep.milelog.model.MileLog;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Locale;
 
 public class LogAdapter extends RecyclerView.Adapter<LogAdapter.LogViewHolder> {
 
     private List<MileLog> mileLogList;
+
+    private final DateTimeFormatter inputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
+    private final DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("yy/M/d HH:mm");
+
 
     public LogAdapter(List<MileLog> mileLogList) {
         this.mileLogList = mileLogList;
@@ -68,7 +75,11 @@ public class LogAdapter extends RecyclerView.Adapter<LogAdapter.LogViewHolder> {
             mileEndTextView.setText(mileLog.getMileEnd() + "km");
             placeStartTextView.setText(mileLog.getPlaceStart().getName());
             placeEndTextView.setText(mileLog.getPlaceEnd().getName());
-            dateTextView.setText(mileLog.getDate());
+
+            LocalDateTime dateTime = LocalDateTime.parse(mileLog.getDate(), inputFormatter);
+            String formattedDateTime = dateTime.format(outputFormatter);
+            dateTextView.setText(formattedDateTime);
+
             totalKmTextView.setText((mileLog.getMileEnd() - mileLog.getMileStart()) + "km");
         }
     }

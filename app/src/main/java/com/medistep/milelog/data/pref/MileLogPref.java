@@ -28,8 +28,8 @@ public class MileLogPref {
     // Log 객체를 SharedPreferences에 저장하는 메서드
     public void saveLog(MileLog mileLog) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putInt(KEY_MILE_START, mileLog.getMileStart());
-        editor.putInt(KEY_MILE_END, mileLog.getMileEnd());
+        editor.putFloat(KEY_MILE_START, mileLog.getMileStart());
+        editor.putFloat(KEY_MILE_END, mileLog.getMileEnd() != null ? mileLog.getMileEnd() : 0.0f);
         editor.putInt(KEY_PLACE_START, mileLog.getPlaceStart().getPlacePk());
         editor.putInt(KEY_PLACE_END, mileLog.getPlaceEnd().getPlacePk());
         editor.putString(KEY_DATE, mileLog.getDate());
@@ -40,8 +40,8 @@ public class MileLogPref {
 
     // SharedPreferences에서 Log 객체를 불러오는 메서드
     public MileLog loadLog() {
-        int mileStart = sharedPreferences.getInt(KEY_MILE_START, 0);
-        int mileEnd = sharedPreferences.getInt(KEY_MILE_END, 0);
+        Float mileStart = sharedPreferences.getFloat(KEY_MILE_START, 0);
+        Float mileEnd = sharedPreferences.getFloat(KEY_MILE_END, 0);
         int placeStartPk = sharedPreferences.getInt(KEY_PLACE_START, 0);
         int placeEndPk = sharedPreferences.getInt(KEY_PLACE_END, 0);
         String date = sharedPreferences.getString(KEY_DATE, null);
