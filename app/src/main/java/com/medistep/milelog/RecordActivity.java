@@ -67,8 +67,6 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
         car = carPref.loadCar();
 
         initView();
-
-
     }
 
     private void initView() {
@@ -106,23 +104,11 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
 
                 mileLog.setMileEnd(Integer.valueOf(distanceEnd));
             }
-
-
         }
 
 
+        // Date Time Picker
         binding.dateText.setOnClickListener(v -> {
-
-            String[] parts = mileLog.getDate().split("T");
-            String datePart = parts[0]; // 날짜 부분: "2024-12-29"
-
-            // "-"로 분리하여 년, 월, 일을 추출
-            String[] dateComponents = datePart.split("-");
-            int year = Integer.parseInt(dateComponents[0]); // 년
-            int month = Integer.parseInt(dateComponents[1]); // 월
-            int day = Integer.parseInt(dateComponents[2]); // 일
-
-            Log.d(TAG, "initView: " + mileLog.getDate());
             // DatePickerDialog 생성 및 띄우기
             DatePickerDialog datePickerDialog = new DatePickerDialog(
                     RecordActivity.this,
@@ -130,12 +116,11 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
                         // 선택한 날짜를 TextView에 표시
                         setCurrentDateTime(LocalDateTime.of(LocalDate.of(selectedYear, selectedMonth + 1, selectedDay), time));
                     },
-                    year, month - 1, day
+                    date.getYear(), date.getMonthValue() - 1, date.getDayOfMonth()
             );
             datePickerDialog.show();
         });
 
-        // TextView 클릭 리스너 설정
         binding.timeText.setOnClickListener(v -> {
             // TimePickerDialog 생성 및 표시
             TimePickerDialog timePickerDialog = new TimePickerDialog(
@@ -149,7 +134,6 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
             timePickerDialog.show();
         });
 
-
         binding.editDistanceStart.setOnClickListener(v -> {
             StartMileageFragment bottomSheet = StartMileageFragment.newInstance(mileLog.getMileStart(), true);
             bottomSheet.show(getSupportFragmentManager(), bottomSheet.getTag());
@@ -161,31 +145,16 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
         });
 
 
-        binding.placeStartBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(RecordActivity.this, PlaceListActivity.class);
-            intent.putExtra(IntentTag.PLACE_LIST, PlaceType.START);
-            startActivity(intent);
-        });
+        binding.placeStartBtn.setOnClickListener(v -> showPlaceIntent(PlaceType.START));
+        binding.placeEndBtn.setOnClickListener(v -> showPlaceIntent(PlaceType.END));
+        binding.placeStartText.setOnClickListener(v -> showPlaceIntent(PlaceType.START));
+        binding.placeEndText.setOnClickListener(v -> showPlaceIntent(PlaceType.END));
+    }
 
-        binding.placeEndBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(RecordActivity.this, PlaceListActivity.class);
-            intent.putExtra(IntentTag.PLACE_LIST, PlaceType.END);
-            startActivity(intent);
-        });
-
-        binding.placeStartText.setOnClickListener(v -> {
-            Intent intent = new Intent(RecordActivity.this, PlaceListActivity.class);
-            intent.putExtra(IntentTag.PLACE_LIST, PlaceType.START);
-            startActivity(intent);
-        });
-
-        binding.placeEndText.setOnClickListener(v -> {
-            Intent intent = new Intent(RecordActivity.this, PlaceListActivity.class);
-            intent.putExtra(IntentTag.PLACE_LIST, PlaceType.END);
-            startActivity(intent);
-        });
-
-
+    private void showPlaceIntent(String placeType) {
+        Intent intent = new Intent(RecordActivity.this, PlaceListActivity.class);
+        intent.putExtra(IntentTag.PLACE_LIST, placeType);
+        startActivity(intent);
     }
 
     private void setCurrentDateTime(LocalDateTime localDateTime) {
@@ -259,11 +228,7 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
 
         if (mileLog.getPlaceStart() != null && mileLog.getPlaceEnd() != null && mileLog.getMileStart() != null && mileLog.getMileEnd() != null) {
             completed();
-        } else {
-
         }
-
-
     }
 
     private void completed() {
@@ -280,6 +245,8 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
             if (car.getTotalMileage() < mileLog.getMileEnd()) {
                 car.setTotalMileage(mileLog.getMileEnd());
                 carPref.saveCar(car);
+            } else {
+                Toast.makeText(RecordActivity.this, "운전 후 주행거리가 줄어들었습니다. 확인해주세요.", Toast.LENGTH_SHORT).show();
             }
 
             mileLogDAO.insertLog(mileLog);

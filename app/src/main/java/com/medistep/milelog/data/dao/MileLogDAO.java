@@ -29,8 +29,8 @@ public class MileLogDAO {
         ContentValues values = new ContentValues();
         values.put("mile_start", mileLog.getMileStart());
         values.put("mile_end", mileLog.getMileEnd());
-        values.put("place_start", mileLog.getPlaceStart().getPlacePk());  // Place의 PK 사용
-        values.put("place_end", mileLog.getPlaceEnd().getPlacePk());      // Place의 PK 사용
+        values.put("place_start", mileLog.getPlaceStart().getPlacePk());
+        values.put("place_end", mileLog.getPlaceEnd().getPlacePk());
         values.put("date", mileLog.getDate());
         values.put("category", mileLog.getCategory());
         values.put("memo", mileLog.getMemo());
@@ -41,7 +41,7 @@ public class MileLogDAO {
     // 모든 로그 가져오기
     public List<MileLog> getAllLogs() {
         List<MileLog> mileLogs = new ArrayList<>();
-        Cursor cursor = db.query("log", null, null, null, null, null, "date DESC");
+        Cursor cursor = db.query("log", null, null, null, null, null, "date ASC");
 
         if (cursor.moveToFirst()) {
             do {

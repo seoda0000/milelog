@@ -107,12 +107,14 @@
         app:layout_constraintTop_toBottomOf="@+id/datePicker"
         app:srcCompat="@drawable/img_no_log" />
 
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/logRecyclerView"
         android:layout_width="0dp"
         android:layout_height="0dp"
-
-        android:layout_marginVertical="10dp"
+        android:layout_marginTop="10dp"
+        android:paddingBottom="60dp"
+        android:clipToPadding="false"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
