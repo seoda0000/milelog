@@ -4,10 +4,10 @@ public class Car {
     private String type;
     private String number;
     private String legalEntity;
-    private Float totalMileage;
-    private Float initialMileage;
+    private Integer totalMileage;
+    private Integer initialMileage;
 
-    public Car(String type, String number, String legalEntity, Float totalMileage, Float initialMileage) {
+    public Car(String type, String number, String legalEntity, Integer totalMileage, Integer initialMileage) {
         this.type = type;
         this.number = number;
         this.legalEntity = legalEntity;
@@ -40,19 +40,19 @@ public class Car {
         this.legalEntity = legalEntity;
     }
 
-    public Float getTotalMileage() {
+    public Integer getTotalMileage() {
         return totalMileage;
     }
 
-    public void setTotalMileage(Float totalMileage) {
+    public void setTotalMileage(Integer totalMileage) {
         this.totalMileage = totalMileage;
     }
 
-    public Float getInitialMileage() {
+    public Integer getInitialMileage() {
         return initialMileage;
     }
 
-    public void setInitialMileage(Float initialMileage) {
+    public void setInitialMileage(Integer initialMileage) {
         this.initialMileage = initialMileage;
     }
 

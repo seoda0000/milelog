@@ -15,12 +15,17 @@ import com.medistep.milelog.model.Car;
 import com.medistep.milelog.model.Driver;
 import com.medistep.milelog.model.MileLog;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public class MainActivity extends AppCompatActivity implements TotalMileageFragment.OnMileageUpdatedListener {
 
     private ActivityMainBinding binding;
     private Driver driver;
     private Car car;
     private MileLog mileLog;
+    private final DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("yyyy년 M월 d일");
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +38,8 @@ public class MainActivity extends AppCompatActivity implements TotalMileageFragm
     }
 
     private void initView() {
+        binding.mainTextDate.setText(LocalDateTime.now().format(outputFormatter));
+
         binding.distanceUpdateBtn.setOnClickListener(v -> {
             TotalMileageFragment bottomSheet = new TotalMileageFragment();
             bottomSheet.show(getSupportFragmentManager(), "MyBottomSheetDialogFragment");
@@ -65,7 +72,6 @@ public class MainActivity extends AppCompatActivity implements TotalMileageFragm
             binding.mainTextHello.setText("좋은 하루 보내세요, " + driver.getName() + "님 \uD83D\uDC4B");
 
             if (car.getNumber() != null) { // 기존 차량
-                updatePref();
                 binding.mainBanner.setOnClickListener(v -> {
                     Intent intent = new Intent(MainActivity.this, RecordActivity.class);
                     startActivity(intent);
@@ -114,7 +120,7 @@ public class MainActivity extends AppCompatActivity implements TotalMileageFragm
     }
 
     @Override
-    public void onMileageUpdated(Float newMileage) {
+    public void onMileageUpdated(Integer newMileage) {
         updatePref();
     }
 

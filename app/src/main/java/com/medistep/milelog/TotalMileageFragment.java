@@ -22,7 +22,7 @@ public class TotalMileageFragment extends BottomSheetDialogFragment  {
     public TotalMileageFragment() {
     }// Listener 인터페이스 정의
     public interface OnMileageUpdatedListener {
-        void onMileageUpdated(Float newMileage);
+        void onMileageUpdated(Integer newMileage);
     }
     public static TotalMileageFragment newInstance(String param1, String param2) {
         TotalMileageFragment fragment = new TotalMileageFragment();
@@ -60,7 +60,7 @@ public class TotalMileageFragment extends BottomSheetDialogFragment  {
         Car car = carPref.loadCar();
 
         // totalMileage 가져오기
-        Float totalMileage = car.getTotalMileage();
+        Integer totalMileage = car.getTotalMileage();
 
         // TextView를 찾아 totalMileage 값을 설정
         EditText totalMileageEditText = view.findViewById(R.id.editTextNumber); // 해당 TextView ID로 변경 필요
@@ -72,7 +72,7 @@ public class TotalMileageFragment extends BottomSheetDialogFragment  {
             String newMileageStr = totalMileageEditText.getText().toString();
 
             if (!newMileageStr.isEmpty()) {
-                Float newTotalMileage = Float.parseFloat(newMileageStr);
+                Integer newTotalMileage = Integer.parseInt(newMileageStr);
 
                 // Car의 totalMileage 업데이트
                 car.setTotalMileage(newTotalMileage);

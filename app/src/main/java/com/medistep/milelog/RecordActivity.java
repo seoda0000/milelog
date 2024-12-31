@@ -99,7 +99,7 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
                 binding.placeEndAddress.setVisibility(View.VISIBLE);
                 binding.categoryText.setText(placeEnd.getCategory());
 
-                mileLog.setMileEnd(Float.valueOf(distanceEnd));
+                mileLog.setMileEnd(Integer.valueOf(distanceEnd));
             }
         }
 
@@ -201,7 +201,7 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
                 binding.placeEndAddress.setVisibility(View.VISIBLE);
                 binding.categoryText.setText(placeEnd.getCategory());
 
-                mileLog.setMileEnd(Float.valueOf(distanceEnd));
+                mileLog.setMileEnd(Integer.valueOf(distanceEnd));
                 mileLog.setPlaceEnd(placeEnd);
                 mileLog.setCategory(placeEnd.getCategory());
             }
@@ -260,7 +260,7 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
     }
 
     @Override
-    public void onMileageUpdated(Float newMileage, boolean isStart) {
+    public void onMileageUpdated(Integer newMileage, boolean isStart) {
         if (isStart) {
             binding.distanceStartText.setText(newMileage + "km");
             mileLog.setMileStart(newMileage);

@@ -82,7 +82,7 @@ public class LogActivity extends AppCompatActivity {
         // RecyclerView 설정
         recyclerView = binding.logRecyclerView;
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        logAdapter = new LogAdapter(filteredlogList);
+        logAdapter = new LogAdapter(this, filteredlogList);
         recyclerView.setAdapter(logAdapter);
 
         // 뷰 초기화 및 상태 관리

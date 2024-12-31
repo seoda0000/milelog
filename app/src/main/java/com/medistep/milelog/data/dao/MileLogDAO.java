@@ -46,8 +46,8 @@ public class MileLogDAO {
         if (cursor.moveToFirst()) {
             do {
                 Integer logPk = cursor.getInt(cursor.getColumnIndexOrThrow("log_pk"));
-                Float mileStart = cursor.getFloat(cursor.getColumnIndexOrThrow("mile_start"));
-                Float mileEnd = cursor.getFloat(cursor.getColumnIndexOrThrow("mile_end"));
+                Integer mileStart = cursor.getInt(cursor.getColumnIndexOrThrow("mile_start"));
+                Integer mileEnd = cursor.getInt(cursor.getColumnIndexOrThrow("mile_end"));
                 Integer placeStartPk = cursor.getInt(cursor.getColumnIndexOrThrow("place_start"));
                 Integer placeEndPk = cursor.getInt(cursor.getColumnIndexOrThrow("place_end"));
                 String date = cursor.getString(cursor.getColumnIndexOrThrow("date"));
@@ -70,8 +70,8 @@ public class MileLogDAO {
         Cursor cursor = db.query("log", null, "log_pk = ?", new String[]{String.valueOf(logPk)}, null, null, null);
 
         if (cursor != null && cursor.moveToFirst()) {
-            Float mileStart = cursor.getFloat(cursor.getColumnIndexOrThrow("mile_start"));
-            Float mileEnd = cursor.getFloat(cursor.getColumnIndexOrThrow("mile_end"));
+            Integer mileStart = cursor.getInt(cursor.getColumnIndexOrThrow("mile_start"));
+            Integer mileEnd = cursor.getInt(cursor.getColumnIndexOrThrow("mile_end"));
             Integer placeStartPk = cursor.getInt(cursor.getColumnIndexOrThrow("place_start"));
             Integer placeEndPk = cursor.getInt(cursor.getColumnIndexOrThrow("place_end"));
             String date = cursor.getString(cursor.getColumnIndexOrThrow("date"));

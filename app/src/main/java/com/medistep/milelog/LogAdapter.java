@@ -1,29 +1,32 @@
 package com.medistep.milelog;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.medistep.milelog.data.dao.MileLogDAO;
 import com.medistep.milelog.model.MileLog;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.Locale;
 
 public class LogAdapter extends RecyclerView.Adapter<LogAdapter.LogViewHolder> {
 
     private List<MileLog> mileLogList;
-
+    private final MileLogDAO mileLogDAO;
     private final DateTimeFormatter inputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss");
     private final DateTimeFormatter outputFormatter = DateTimeFormatter.ofPattern("yy/M/d HH:mm");
 
-
-    public LogAdapter(List<MileLog> mileLogList) {
+    // 생성자: DAO 초기화 및 데이터 로드
+    public LogAdapter(Context context, List<MileLog> mileLogList) {
+        this.mileLogDAO = new MileLogDAO(context);
         this.mileLogList = mileLogList;
     }
 
@@ -51,14 +54,28 @@ public class LogAdapter extends RecyclerView.Adapter<LogAdapter.LogViewHolder> {
         notifyDataSetChanged();
     }
 
+    // 로그 삭제 및 UI 업데이트
+    public void deleteLog(int position, View itemView) {
+        MileLog logToDelete = mileLogList.get(position);
+        int deletedRows = mileLogDAO.deleteLog(logToDelete.getLogPk());
+
+        if (deletedRows > 0) {
+            mileLogList.remove(position);
+            notifyItemRemoved(position);
+            Toast.makeText(itemView.getContext(), "삭제되었습니다.", Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(itemView.getContext(), "삭제 실패.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
     public class LogViewHolder extends RecyclerView.ViewHolder {
 
-        private TextView mileStartTextView;
-        private TextView mileEndTextView;
-        private TextView placeStartTextView;
-        private TextView placeEndTextView;
-        private TextView dateTextView;
-        private TextView totalKmTextView;
+        private final TextView mileStartTextView;
+        private final TextView mileEndTextView;
+        private final TextView placeStartTextView;
+        private final TextView placeEndTextView;
+        private final TextView dateTextView;
+        private final TextView totalKmTextView;
 
         public LogViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -68,6 +85,21 @@ public class LogAdapter extends RecyclerView.Adapter<LogAdapter.LogViewHolder> {
             placeEndTextView = itemView.findViewById(R.id.placeEndTextView);
             dateTextView = itemView.findViewById(R.id.dateTextView);
             totalKmTextView = itemView.findViewById(R.id.totalKmTextView);
+
+            // 항목을 길게 눌렀을 때 AlertDialog 표시
+            itemView.setOnLongClickListener(view -> {
+                showAlertDialog(getAdapterPosition(), itemView);
+                return true; // 길게 누른 후 추가 동작 방지
+            });
+        }
+
+        private void showAlertDialog(int position, View itemView) {
+            new androidx.appcompat.app.AlertDialog.Builder(itemView.getContext())
+                    .setTitle("삭제 확인")
+                    .setMessage("이 항목을 삭제하시겠습니까?")
+                    .setPositiveButton("OK", (dialog, which) -> deleteLog(position, itemView))
+                    .setNegativeButton("취소", null) // 취소 버튼은 아무 동작도 하지 않음
+                    .show();
         }
 
         public void bind(MileLog mileLog) {
@@ -82,6 +114,7 @@ public class LogAdapter extends RecyclerView.Adapter<LogAdapter.LogViewHolder> {
 
             totalKmTextView.setText((mileLog.getMileEnd() - mileLog.getMileStart()) + "km");
         }
+
+
     }
 }
-
