@@ -41,7 +41,7 @@ public class MileLogDAO {
     // 모든 로그 가져오기
     public List<MileLog> getAllLogs() {
         List<MileLog> mileLogs = new ArrayList<>();
-        Cursor cursor = db.query("log", null, null, null, null, null, "date ASC");
+        Cursor cursor = db.query("log", null, null, null, null, null, "date DESC");
 
         if (cursor.moveToFirst()) {
             do {

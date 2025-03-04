@@ -68,6 +68,13 @@ public class PlaceAddActivity extends AppCompatActivity {
 
         backButton.setOnClickListener(v -> finish());
 
+        categoryEditText.setOnClickListener(v -> {
+            PlaceCategoryFragment bottomSheet = new PlaceCategoryFragment(selectedCategory -> {
+                categoryEditText.setText(selectedCategory);
+            });
+            bottomSheet.show(getSupportFragmentManager(), "CategoryBottomSheet");
+        });
+
         // 수정: 정보 채우기
         if (selectedPlace != null) {
             nameEditText.setText(selectedPlace.getName());
@@ -99,6 +106,7 @@ public class PlaceAddActivity extends AppCompatActivity {
         nameEditText.addTextChangedListener(textWatcher);
         addressEditText.addTextChangedListener(textWatcher);
         categoryEditText.addTextChangedListener(textWatcher);
+        memoEditText.addTextChangedListener(textWatcher);
 
 
         // 저장 버튼 클릭 리스너

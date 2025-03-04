@@ -1,6 +1,9 @@
 package com.medistep.milelog.model;
 
 import android.os.Parcel;
+
+import androidx.annotation.NonNull;
+
 import java.io.Serializable;
 
 

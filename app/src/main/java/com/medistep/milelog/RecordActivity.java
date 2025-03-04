@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat;
 import com.medistep.milelog.data.dao.MileLogDAO;
 import com.medistep.milelog.data.pref.CarPref;
 import com.medistep.milelog.data.pref.MileLogPref;
+import com.medistep.milelog.data.pref.PlacePref;
 import com.medistep.milelog.databinding.ActivityRecordBinding;
 import com.medistep.milelog.model.Car;
 import com.medistep.milelog.model.MileLog;
@@ -41,6 +42,7 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
     boolean isEnd;
     private MileLogPref mileLogPref;
     private CarPref carPref;
+    private PlacePref placePref;
     private ImageButton backButton;
     private LocalDate date;
     private LocalTime time;
@@ -61,6 +63,7 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
         mileLogDAO = new MileLogDAO(this);
         mileLog = mileLogPref.loadLog();
         carPref = new CarPref(this);
+        placePref = new PlacePref(this);
         car = carPref.loadCar();
 
         initView();
@@ -68,9 +71,19 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
 
     private void initView() {
         backButton = binding.backButton;
-
         backButton.setOnClickListener(v -> finish());
 
+        // 최근 종착지를 이번 시작지로
+        Place lastPlace = placePref.loadPlace();
+        if (lastPlace.getPlacePk() != -1) {
+            binding.placeStartText.setText(lastPlace.getName());
+            binding.placeStartAddress.setText(lastPlace.getAddress());
+            binding.placeStartAddress.setVisibility(View.VISIBLE);
+            placeStart = lastPlace;
+            mileLog.setPlaceStart(lastPlace);
+            binding.button.setText("도착지를 입력해주세요");
+        }
+        
         if (mileLog.getDate() == null) {
             // 오늘 날짜 가져오기
             setCurrentDateTime(LocalDateTime.now());
@@ -249,7 +262,9 @@ public class RecordActivity extends AppCompatActivity implements StartMileageFra
                 car.setTotalMileage(mileLog.getMileEnd());
                 carPref.saveCar(car);
                 mileLogDAO.insertLog(mileLog);
+                placePref.savePlace(mileLog.getPlaceEnd());
                 mileLogPref.clearLogData();
+
                 Toast.makeText(RecordActivity.this, "운행이 기록되었습니다.", Toast.LENGTH_SHORT).show();
                 finish();
             } else {
