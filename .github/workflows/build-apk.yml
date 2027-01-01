@@ -1,0 +1,77 @@
+name: Build APK
+
+on:
+  push:
+    branches: [master]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+
+env:
+  # 기존에 설치된 앱의 서명 인증서 지문(공개 정보).
+  # 이 값과 다른 키로 서명된 APK는 기존 앱 위에 설치되지 않으므로 배포하지 않는다.
+  EXPECTED_CERT_SHA256: dd615973b602ae4a49befe98c58dbac4580776a55ae948817847fb385d2c6eb2
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Restore signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::KEYSTORE_BASE64 secret이 등록되지 않았습니다."
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -di > "$RUNNER_TEMP/milelog.keystore"
+
+      - name: Build
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/milelog.keystore
+          # Android 디버그 키의 표준 공개 값. 키 파일 자체만 비밀이다.
+          KEYSTORE_PASSWORD: android
+          KEY_ALIAS: androiddebugkey
+          KEY_PASSWORD: android
+        run: |
+          # 기존 앱이 versionCode 1이므로 항상 2 이상이 되게 한다.
+          export VERSION_CODE=$((GITHUB_RUN_NUMBER + 1))
+          bash ./gradlew --no-daemon testReleaseUnitTest assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "milelog-1.0.$VERSION_CODE.apk"
+          echo "VERSION=1.0.$VERSION_CODE" >> "$GITHUB_ENV"
+
+      - name: Verify signature
+        run: |
+          apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          actual=$("$apksigner" verify --print-certs "milelog-$VERSION.apk" \
+            | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
+          if [ "$actual" != "$EXPECTED_CERT_SHA256" ]; then
+            echo "::error::서명이 기존 앱과 다릅니다: $actual"
+            exit 1
+          fi
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # 재실행(re-run) 시 이미 있는 릴리스는 파일만 교체한다.
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            gh release upload "v$VERSION" "milelog-$VERSION.apk" --clobber
+          else
+            gh release create "v$VERSION" "milelog-$VERSION.apk" \
+              --target "$GITHUB_SHA" --title "마일로그 $VERSION" --generate-notes
+          fi
